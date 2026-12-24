@@ -1,0 +1,4 @@
+# Isi dari Studio masing-masing platform. Satu baris per video. video_id = angka/kode di akhir link.
+# Cukup isi salah satu: avg_watch_seconds ATAU avg_percent. File ini publik kalau repo-nya publik.
+# Contoh: tiktok,7718712109382601991,24.5,
+platform,video_id,avg_watch_seconds,avg_percent

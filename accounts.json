@@ -1,0 +1,5 @@
+[
+  { "platform": "youtube", "handle": "crispanimaa", "channel_id": "UCYsn3wG9iTn7r2_81uYYgMQ" },
+  { "platform": "tiktok", "handle": "crispanima" },
+  { "platform": "instagram", "handle": "crispanimaa", "token_env": "IG_TOKEN" }
+]
