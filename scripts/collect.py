@@ -158,6 +158,8 @@ def tiktok_row(e, handle):
 def ytdlp(url, *args, timeout=90):
     try:
         p = subprocess.run([*YTDLP, "--ignore-config", "--no-warnings", *args, "-J", url], capture_output=True, timeout=timeout)
+        if p.returncode:
+            print("  yt-dlp:", p.stderr.decode("utf8", "replace").strip().split("\n")[-1][:200])
         return json.loads(p.stdout or b"{}") or {}
     except (subprocess.TimeoutExpired, OSError, ValueError):
         return {}
@@ -171,6 +173,9 @@ def tiktok(acc):
         print("  catatan:", e)
     followers = user.get("followerCount")
     entries = ytdlp(f"https://www.tiktok.com/@{handle}", "--flat-playlist").get("entries") or []
+    # 32 bit teratas ID TikTok adalah waktu pembuatan video
+    embed = [{"id": v["id"], "title": v.get("desc") or "", "published": int(v["id"]) >> 32, "url": f"https://www.tiktok.com/@{handle}/video/{v['id']}",
+              "thumb_src": v.get("coverUrl"), "views": v.get("playCount")} for v in short]
     if entries:
         vids = [tiktok_row(e, handle) for e in entries]
         # Dari server GitHub, TikTok kadang mengirim daftar yang tidak lengkap. Ambil sisanya satu per satu.
@@ -178,13 +183,12 @@ def tiktok(acc):
         with ThreadPoolExecutor(3) as ex:
             extra = list(ex.map(lambda i: ytdlp(f"https://www.tiktok.com/@{handle}/video/{i}", timeout=40), missing))
         vids += [tiktok_row(e, handle) for e in extra if e.get("id") and e.get("view_count") is not None]
+        got = {v["id"] for v in vids}
+        vids += [v for v in embed if v["id"] not in got]
         return {"followers": followers, "videos": vids, "complete": False, "source": "Profil publik"}
     if not short:
         raise SourceError("TikTok: profil tidak bisa dibaca (kemungkinan server diblokir)")
-    # 32 bit teratas ID TikTok adalah waktu pembuatan video
-    vids = [{"id": v["id"], "title": v.get("desc") or "", "published": int(v["id"]) >> 32, "url": f"https://www.tiktok.com/@{handle}/video/{v['id']}",
-             "thumb_src": v.get("coverUrl"), "views": v.get("playCount")} for v in short]
-    return {"followers": followers, "videos": vids, "complete": False, "source": "Embed publik (10 video terbaru, views saja)"}
+    return {"followers": followers, "videos": embed, "complete": False, "source": "Embed publik (10 video terbaru, views saja)"}
 
 
 # ---------- Instagram ----------
