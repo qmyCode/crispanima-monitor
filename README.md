@@ -20,11 +20,17 @@ Tambah satu baris di `accounts.json`:
 { "platform": "tiktok", "handle": "akun_baru" }
 ```
 
-`platform` bisa `youtube`, `tiktok`, atau `instagram`. Akun Instagram tambahan butuh token sendiri: isi `"token_env": "IG_TOKEN_2"`, lalu tambah baris yang sama di `.github/workflows/update.yml`.
+`platform` bisa `youtube`, `tiktok`, atau `instagram`. Kalau memakai token resmi untuk akun Instagram tambahan, isi `"token_env": "IG_TOKEN_2"`, lalu tambah baris yang sama di `.github/workflows/update.yml`.
 
 Video yang sudah lu hapus di platform tetap tampil dengan angka terakhirnya, karena daftar publik kadang tidak lengkap. Untuk menyembunyikannya, isi `"hide": ["VIDEO_ID"]` di akun itu.
 
-## Sambungkan Instagram
+## Instagram
+
+Tanpa token, collector membuka profil publik lewat Chrome tanpa login, maksimal sekali per jam. Views, likes, dan komentar ikut terbaca. Instagram bisa memblokir cara ini kapan saja dan membatasi pengambilan data otomatis dalam ketentuannya; kalau gagal, angka terakhir tetap tampil dengan tanda.
+
+## Opsional: token resmi Instagram
+
+Lebih stabil, dan menambah shares, saves, serta waktu tonton.
 
 1. Ubah akun ke Professional (Creator atau Business).
 2. Di [developers.facebook.com](https://developers.facebook.com/apps), buat app dan tambahkan produk Instagram.

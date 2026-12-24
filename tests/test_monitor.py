@@ -1,7 +1,7 @@
 import copy, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-import analyze as A, collect as C
+import analyze as A, collect as C, instagram_public as I
 
 NOW = 1_800_000_000
 ACC = {"platform": "tiktok", "handle": "X"}
@@ -72,6 +72,30 @@ class Analysis(unittest.TestCase):
         a = vid(1, 10, title="pembagian rapot"); b = {**a, "key": "youtube:z", "duration": 61}
         self.assertEqual(len(A.group_content([a, b])), 1)
         self.assertEqual(len(A.group_content([a, vid(2, 5, published=a["published"])])), 2)
+
+
+class Instagram(unittest.TestCase):
+    def test_numbers_and_description(self):
+        self.assertEqual([I.number(x) for x in ("28.6K", "4,733", "331K", "", None)], [28600, 4733, 331000, None, None])
+        self.assertEqual(I.parse_description('96 likes, 1 comments - x on December 22, 2026: "Sanlat #a". '), (96, 1, "Sanlat #a"))
+        self.assertEqual(I.parse_description("aneh"), (None, None, None))
+
+    def test_hourly_limit(self):
+        acc = {"platform": "instagram", "handle": "x", "token_env": "TIDAK_ADA", "last": {"updated": NOW - 600}}
+        self.assertTrue(C.recently_read(acc, NOW)); self.assertFalse(C.recently_read(acc, NOW + 3600))
+        self.assertFalse(C.recently_read({**acc, "platform": "tiktok"}, NOW))
+
+    def test_same_upload_time_different_title(self):
+        a = vid(1, 10, title="buka puasa gratiss"); b = {**a, "key": "instagram:z", "title": "Pemburu takjil", "duration": None, "published": a["published"] + 120}
+        self.assertTrue(A.same_content(a, b)); self.assertFalse(A.same_content(a, {**b, "published": b["published"] + 7200}))
+
+    def test_same_length_days_apart_is_not_same_video(self):
+        a = vid(1, 10); self.assertFalse(A.same_content(a, {**a, "key": "instagram:z", "published": a["published"] + 3 * 86400}))
+
+    def test_note_shared_across_platforms(self):
+        a = vid(1, 10); b = {**a, "key": "instagram:z"}
+        A.analyze([{"key": "t", "videos": [a]}, {"key": "i", "videos": [b]}], {"videos": {}}, {"videos": {"tiktok:1": {"hook": "Ramai"}}}, NOW)
+        self.assertEqual(b["hook"], "Ramai")
 
 
 class Parse(unittest.TestCase):

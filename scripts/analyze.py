@@ -23,12 +23,14 @@ def norm(title):
 
 
 def same_content(a, b):
-    """Video yang sama di platform beda: durasi hampir sama dan tayang berdekatan, atau judul mirip."""
-    near = abs((a["published"] or 0) - (b["published"] or 0)) < 4 * 86400
+    """Video yang sama di platform beda. Tanpa durasi, pakai waktu upload atau kemiripan judul."""
+    gap = abs((a["published"] or 0) - (b["published"] or 0))
     if a["duration"] and b["duration"]:
-        return near and abs(a["duration"] - b["duration"]) <= 1
+        return gap < 12 * 3600 and abs(a["duration"] - b["duration"]) <= 2
+    if a["published"] and b["published"] and gap <= 1800:
+        return True
     x, y = norm(a["title"]), norm(b["title"])
-    return near and bool(x and y) and len(x & y) / min(len(x), len(y)) >= 0.6
+    return gap < 4 * 86400 and bool(x and y) and len(x & y) / min(len(x), len(y)) >= 0.6
 
 
 def group_content(videos):
@@ -68,6 +70,12 @@ def hour_bucket(v):
 def analyze(accounts, hist, notes, now):
     tags = notes.get("videos", {})
     videos, patterns = [], {}
+    content = group_content([v for a in accounts for v in a["videos"]])
+    # catatan untuk satu video berlaku juga untuk unggahan yang sama di platform lain
+    for g in content:
+        t = next((tags[k] for k in g["keys"] if k in tags), None)
+        for k in g["keys"] if t else []:
+            tags = {**tags, k: tags.get(k, t)}
     for a in accounts:
         vs = [v for v in a["videos"] if v["views"] is not None]
         med = median(v["views"] for v in vs) if vs else 0
@@ -106,5 +114,5 @@ def analyze(accounts, hist, notes, now):
         "top_views": [v["key"] for v in sorted(videos, key=lambda v: -v["views"])[:5]],
         "top_retention": [v["key"] for v in sorted(withret, key=lambda v: -v["retention"]["avg_percent"])[:5]],
         "retention_count": len(withret), "video_count": len(videos),
-        "patterns": patterns, "content": group_content(videos),
+        "patterns": patterns, "content": content,
     }

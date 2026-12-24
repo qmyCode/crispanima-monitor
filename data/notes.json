@@ -59,23 +59,31 @@
  },
  "claude": {
   "date": "2026-12-25",
-  "basis": "14 video TikTok. Claude menonton 8 detik pertama tiap video (1 frame per detik), bukan video penuh dan tanpa audio.",
+  "basis": "14 video TikTok dan 12 Reels Instagram. Claude melihat 8 detik pertama tiap video TikTok (1 gambar per detik), bukan video penuh dan tanpa audio.",
   "findings": [
    {
-    "title": "Pembukaan ramai menang telak",
-    "text": "6 video yang dibuka dengan banyak orang atau konflik antar karakter punya median 62 ribu views. 6 video yang dibuka satu karakter sendirian: 2,3 ribu. Enam video teratas semuanya tipe pertama."
+    "title": "Pembukaan ramai menang di dua platform",
+    "text": "Video yang dibuka dengan banyak orang atau konflik punya median 62 ribu views di TikTok dan 23,5 ribu di Instagram. Yang dibuka satu karakter sendirian: 2,3 ribu di TikTok dan 4,3 ribu di Instagram."
+   },
+   {
+    "title": "Saf maju sendiri juara di dua platform",
+    "text": "331 ribu di Instagram dan 186 ribu di TikTok. Keanehannya terlihat sejak detik pertama, jadi ini contoh pembukaan paling aman untuk ditiru."
+   },
+   {
+    "title": "Judul dan platform bisa mengubah hasil",
+    "text": "Video yang sama dapat 30,5 ribu di Instagram dengan judul Pemburu takjil, tapi cuma 508 di TikTok dengan judul buka puasa gratiss. Coba unggah ulang ke TikTok dengan judul versi Instagram."
    },
    {
     "title": "War takjil paling kuat dorong share",
-    "text": "Like 20,8% dan share 2% dari views, tertinggi di akun. Views-nya nomor dua, tapi ini resep yang paling layak dijadikan seri."
+    "text": "Like 20,8% dan share 2% dari views, tertinggi di TikTok. Tema takjil juga menang di Instagram, jadi layak dijadikan seri."
    },
    {
     "title": "Seri Ucup dan Emak menjanjikan",
-    "text": "Pembagian rapot tembus 45 ribu dalam sekitar 31 jam, pura-pura tidur 13,9 ribu dalam 7 jam. Tema keluarga bisa jadi penerus setelah musim Ramadan."
+    "text": "Pembagian rapot dan pura-pura tidur sama-sama di atas 23 ribu di Instagram, dan rapot tembus 45 ribu di TikTok. Tema keluarga bisa jadi penerus setelah musim Ramadan."
    },
    {
     "title": "Rapot cuma 1 view di YouTube",
-    "text": "Video yang sama dapat 45 ribu di TikTok, sementara Shorts lain di channel ini ada yang tembus 1,2 ribu. Cek visibilitas dan pembatasannya di YouTube Studio."
+    "text": "Video yang sama ramai di TikTok dan Instagram, sementara Shorts lain di channel ini ada yang tembus 1,2 ribu. Cek visibilitas dan pembatasannya di YouTube Studio."
    }
   ],
   "ideas": [
@@ -96,6 +104,6 @@
     "why": "Gabungan format berjejer dari pura-pura tidur dengan tema Lebaran. Situasinya kebaca tanpa suara."
    }
   ],
-  "caveat": "Ini pola dari 14 video, bukan bukti sebab-akibat. Kategori pembukaan ditentukan Claude setelah melihat views, jadi uji di 4 sampai 6 video berikutnya sebelum dijadikan patokan."
+  "caveat": "Ini pola dari belasan video, bukan bukti sebab-akibat, dan ada pengecualian seperti Pemburu takjil. Kategori pembukaan ditentukan Claude setelah melihat views TikTok, jadi uji di 4 sampai 6 video berikutnya."
  }
 }

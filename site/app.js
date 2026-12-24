@@ -72,8 +72,8 @@ function kpis(accs) {
 }
 function notices(accs) {
   return accs.filter(a => a.status !== "ok").map(a => h("p", { class: "notice" },
-    h("strong", null, a.status === "setup" ? `${NAMES[a.platform]} belum tersambung` : `Data ${NAMES[a.platform]} @${a.handle} belum terbarui`),
-    a.status === "setup" ? "Instagram menutup data publiknya, jadi perlu token API resmi. Langkahnya ada di README bagian Instagram."
+    h("strong", null, a.status === "setup" ? `${NAMES[a.platform]} @${a.handle} belum terbaca` : `Data ${NAMES[a.platform]} @${a.handle} belum terbarui`),
+    a.status === "setup" ? `${a.message}. Akan dicoba lagi otomatis.`
       : `Angka di bawah masih data ${a.updated ? ago(a.updated) : "lama"}. Penyebab: ${a.message}.`));
 }
 function legend(platforms) {
@@ -148,7 +148,7 @@ function table(accs) {
     const rows = rowsFor(all);
     body.replaceChildren(...(rows.length ? rows.map(v => h("tr", null,
       h("td", null, h("div", { class: "vid" }, thumb(v), h("div", null, h("a", { href: v.url, target: "_blank", rel: "noopener" }, clean(v.title)),
-        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` · ${v.published ? df.format(v.published * 1000) : "–"}${v.duration ? ` · ${v.duration} dtk` : ""}`), v.seen && state.data.generated - v.seen > 7200 && h("small", null, `Angka terakhir: ${ago(v.seen)}`)))),
+        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` · ${v.published ? df.format(v.published * 1000) : "–"}${v.duration ? ` · ${v.duration} dtk` : ""}`), v.seen && state.data.generated - v.seen > 10800 && h("small", null, `Angka terakhir: ${ago(v.seen)}`)))),
       h("td", { class: "r" }, full(v.views)), h("td", { class: "r" }, v.views_24h == null ? "–" : "+" + full(v.views_24h)), h("td", { class: "r" }, v.multiple == null ? "–" : nf.format(v.multiple) + "×"),
       h("td", { class: "r" }, pct(v.like_rate)), h("td", { class: "r" }, pct(v.share_rate)), h("td", { class: "r" }, ret(v)), h("td", null, tags(v)))) : [h("tr", null, h("td", { colspan: 8, class: "dim" }, "Tidak ada video yang cocok. Coba hapus filternya."))]));
   };
@@ -189,7 +189,7 @@ function analysis() {
           h("details", null, h("summary", null, "Cara mengisinya"), h("ul", null,
             h("li", null, "TikTok: buka TikTok Studio, pilih video, salin rata-rata waktu tonton ke ", h("code", null, "data/retention.csv"), "."),
             h("li", null, "YouTube: isi file yang sama dari YouTube Studio, atau sambungkan YouTube Analytics sesuai README supaya otomatis."),
-            h("li", null, "Instagram: terisi otomatis setelah token API dipasang.")))]),
+            h("li", null, "Instagram: isi file yang sama dari Insights, atau pasang token API supaya otomatis.")))]),
     pats.length > 0 && h("section", { class: "card" }, h("h2", null, "Pola yang terlihat"), h("p", { class: "sub" }, "Median views per kelompok. Kelompok dengan 1 atau 2 video belum bisa dijadikan patokan."),
       h("div", { class: "multi" }, pats.map(([a, p]) => h("div", null, h("h3", { class: "plat" }, dot(a.platform), `${p.name}, ${NAMES[a.platform]}`),
         bars(p.rows.map(r => ({ name: r.label, sub: `(${r.n})`, total: r.median, parts: [{ c: a.platform, v: r.median }], tip: `${r.label}\nMedian ${full(r.median)} views dari ${r.n} video` })))))))];

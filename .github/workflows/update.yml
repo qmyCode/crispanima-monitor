@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+    inputs:
+      force_instagram:
+        description: Baca ulang Instagram sekarang (biasanya sekali per jam)
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -37,6 +42,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FORCE_INSTAGRAM: ${{ inputs.force_instagram }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           # Akun Instagram tambahan: tambah baris seperti di bawah, lalu isi token_env di accounts.json
           # IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}

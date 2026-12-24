@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from analyze import analyze
+from instagram_public import read_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data"
@@ -192,10 +193,22 @@ def tiktok(acc):
 
 
 # ---------- Instagram ----------
+def instagram_public(acc):
+    try:
+        followers, vids = read_profile(acc["handle"], acc.get("known_videos", {}), int(time.time()))
+    except ImportError:
+        raise SourceError("SETUP: pustaka playwright belum terpasang") from None
+    except Exception as e:
+        raise SourceError(f"SETUP: Chrome gagal membuka Instagram ({type(e).__name__})") from None
+    if not vids:
+        raise SourceError("SETUP: Instagram meminta login atau memblokir server ini")
+    return {"followers": followers, "videos": vids, "complete": False, "source": "Profil publik, maksimal sekali per jam"}
+
+
 def instagram(acc):
     token = os.environ.get(acc.get("token_env") or "IG_TOKEN")
     if not token:
-        raise SourceError("SETUP: Instagram butuh token API resmi")
+        return instagram_public(acc)
     base = "https://graph.instagram.com/"
     get = lambda path, **q: fetch_json(base + path + "?" + urllib.parse.urlencode({**q, "access_token": token}), "Instagram API")
     me = get("me", fields="username,followers_count")
@@ -204,7 +217,8 @@ def instagram(acc):
     vids, page = [], get("me/media", fields="id,caption,media_type,timestamp,permalink,like_count,comments_count,thumbnail_url,media_url", limit=50)
     for m in page.get("data", []):
         reel = m.get("media_type") == "VIDEO"
-        v = {"id": m["id"], "title": (m.get("caption") or "(tanpa caption)").split("\n")[0], "published": iso(m["timestamp"]), "url": m["permalink"],
+        # Kode di link dipakai sebagai ID supaya sama dengan hasil jalur publik
+        v = {"id": m["permalink"].rstrip("/").split("/")[-1], "title": (m.get("caption") or "(tanpa caption)").split("\n")[0], "published": iso(m["timestamp"]), "url": m["permalink"],
              "thumb_src": m.get("thumbnail_url") or m.get("media_url"), "likes": m.get("like_count"), "comments": m.get("comments_count")}
         try:
             names = "views,saved,shares" + (",ig_reels_avg_watch_time" if reel else "")
@@ -214,7 +228,7 @@ def instagram(acc):
                 v["retention"] = {"avg_seconds": round(ins["ig_reels_avg_watch_time"] / 1000, 1), "avg_percent": None, "source": "Instagram Insights"}
         except SourceError as e:
             print("  catatan:", e)
-        vids.append(v)
+        vids.append({k: x for k, x in v.items() if x is not None})
     return {"followers": me.get("followers_count"), "videos": vids, "complete": False, "source": "Instagram API"}
 
 
@@ -263,7 +277,7 @@ def thin(series, now):
 
 def update_history(hist, accounts, now):
     for a in accounts:
-        if a["status"] != "ok":
+        if a["status"] != "ok" or a["updated"] != now:
             continue
         total = lambda f: sum(v[f] or 0 for v in a["videos"])
         h = hist["accounts"].setdefault(a["key"], [])
@@ -324,6 +338,11 @@ def dump_lines(obj):
     return '{"accounts":' + part(obj["accounts"]) + ',\n"videos":' + part(obj["videos"]) + "}\n"
 
 
+def recently_read(acc, now):
+    """Instagram jalur publik cukup dibaca sekali per jam."""
+    return acc["platform"] == "instagram" and os.environ.get("FORCE_INSTAGRAM") != "true" and not os.environ.get(acc.get("token_env") or "IG_TOKEN") and now - (acc.get("last", {}).get("updated") or 0) < 3300
+
+
 def run_one(acc):
     try:
         return SOURCES[acc["platform"]](acc), None
@@ -340,10 +359,13 @@ def main():
     configs = load(ROOT / "accounts.json", [])
     previous = {a["key"]: a for a in load(OUT / "latest.json", {}).get("accounts", [])}
     for c in configs:
+        old = previous.get(f"{c['platform']}:{c['handle'].lower()}", {})
+        c["known_videos"], c["last"] = {v["id"]: v for v in old.get("videos", [])}, old if old.get("status") == "ok" else {}
         c["known"] = [v["id"] for v in previous.get(f"{c['platform']}:{c['handle'].lower()}", {}).get("videos", []) if v["id"] not in c.get("hide", [])]
     with ThreadPoolExecutor(4) as ex:
-        results = list(ex.map(run_one, configs))
-        accounts = [merge(c, got, err, previous.get(f"{c['platform']}:{c['handle'].lower()}"), now) for c, (got, err) in zip(configs, results)]
+        results = list(ex.map(lambda c: (None, None) if recently_read(c, now) else run_one(c), configs))
+        accounts = [merge(c, got, err, previous.get(f"{c['platform']}:{c['handle'].lower()}"), now) if got or err else c["last"]
+                    for c, (got, err) in zip(configs, results)]
         videos = [v for a in accounts for v in a["videos"]]
         list(ex.map(save_thumb, videos))
         missing = [v for a in accounts if a["platform"] == "youtube" and a["status"] == "ok" for v in a["videos"] if not v["duration"]][:15]
