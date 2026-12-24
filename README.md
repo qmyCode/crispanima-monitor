@@ -22,6 +22,8 @@ Tambah satu baris di `accounts.json`:
 
 `platform` bisa `youtube`, `tiktok`, atau `instagram`. Akun Instagram tambahan butuh token sendiri: isi `"token_env": "IG_TOKEN_2"`, lalu tambah baris yang sama di `.github/workflows/update.yml`.
 
+Video yang sudah lu hapus di platform tetap tampil dengan angka terakhirnya, karena daftar publik kadang tidak lengkap. Untuk menyembunyikannya, isi `"hide": ["VIDEO_ID"]` di akun itu.
+
 ## Sambungkan Instagram
 
 1. Ubah akun ke Professional (Creator atau Business).

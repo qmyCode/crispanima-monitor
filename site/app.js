@@ -148,7 +148,7 @@ function table(accs) {
     const rows = rowsFor(all);
     body.replaceChildren(...(rows.length ? rows.map(v => h("tr", null,
       h("td", null, h("div", { class: "vid" }, thumb(v), h("div", null, h("a", { href: v.url, target: "_blank", rel: "noopener" }, clean(v.title)),
-        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` · ${v.published ? df.format(v.published * 1000) : "–"}${v.duration ? ` · ${v.duration} dtk` : ""}`)))),
+        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` · ${v.published ? df.format(v.published * 1000) : "–"}${v.duration ? ` · ${v.duration} dtk` : ""}`), v.seen && state.data.generated - v.seen > 7200 && h("small", null, `Angka terakhir: ${ago(v.seen)}`)))),
       h("td", { class: "r" }, full(v.views)), h("td", { class: "r" }, v.views_24h == null ? "–" : "+" + full(v.views_24h)), h("td", { class: "r" }, v.multiple == null ? "–" : nf.format(v.multiple) + "×"),
       h("td", { class: "r" }, pct(v.like_rate)), h("td", { class: "r" }, pct(v.share_rate)), h("td", { class: "r" }, ret(v)), h("td", null, tags(v)))) : [h("tr", null, h("td", { colspan: 8, class: "dim" }, "Tidak ada video yang cocok. Coba hapus filternya."))]));
   };

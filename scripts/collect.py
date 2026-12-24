@@ -147,6 +147,22 @@ def parse_tiktok_embed(page):
     return data.get("userInfo") or {}, data.get("videoList") or []
 
 
+def tiktok_row(e, handle):
+    thumbs = e.get("thumbnails") or []
+    return {"id": e["id"], "title": e.get("title") or "", "published": e.get("timestamp"), "url": f"https://www.tiktok.com/@{handle}/video/{e['id']}",
+            "thumb_src": next((t["url"] for t in thumbs if t.get("id") == "cover"), None) or (thumbs[0].get("url") if thumbs else None),
+            "views": e.get("view_count"), "likes": e.get("like_count"), "comments": e.get("comment_count"),
+            "shares": e.get("repost_count"), "saves": e.get("save_count"), "duration": e.get("duration")}
+
+
+def ytdlp(url, *args, timeout=90):
+    try:
+        p = subprocess.run([*YTDLP, "--ignore-config", "--no-warnings", *args, "-J", url], capture_output=True, timeout=timeout)
+        return json.loads(p.stdout or b"{}") or {}
+    except (subprocess.TimeoutExpired, OSError, ValueError):
+        return {}
+
+
 def tiktok(acc):
     handle, user, short = acc["handle"], {}, []
     try:
@@ -154,18 +170,15 @@ def tiktok(acc):
     except SourceError as e:
         print("  catatan:", e)
     followers = user.get("followerCount")
-    try:
-        p = subprocess.run([*YTDLP, "--ignore-config", "--flat-playlist", "--no-warnings", "-J", f"https://www.tiktok.com/@{handle}"],
-                           capture_output=True, timeout=90)
-        entries = json.loads(p.stdout or b"{}").get("entries") or []
-    except (subprocess.TimeoutExpired, OSError, ValueError):
-        entries = []
+    entries = ytdlp(f"https://www.tiktok.com/@{handle}", "--flat-playlist").get("entries") or []
     if entries:
-        vids = [{"id": e["id"], "title": e.get("title") or "", "published": e.get("timestamp"), "url": f"https://www.tiktok.com/@{handle}/video/{e['id']}",
-                 "thumb_src": next((t["url"] for t in e.get("thumbnails") or [] if t.get("id") == "cover"), None) or ((e.get("thumbnails") or [{}])[0].get("url")),
-                 "views": e.get("view_count"), "likes": e.get("like_count"), "comments": e.get("comment_count"),
-                 "shares": e.get("repost_count"), "saves": e.get("save_count"), "duration": e.get("duration")} for e in entries]
-        return {"followers": followers, "videos": vids, "complete": True, "source": "Profil publik"}
+        vids = [tiktok_row(e, handle) for e in entries]
+        # Dari server GitHub, TikTok kadang mengirim daftar yang tidak lengkap. Ambil sisanya satu per satu.
+        missing = [i for i in acc.get("known", []) if i not in {v["id"] for v in vids}][:6]
+        with ThreadPoolExecutor(3) as ex:
+            extra = list(ex.map(lambda i: ytdlp(f"https://www.tiktok.com/@{handle}/video/{i}", timeout=40), missing))
+        vids += [tiktok_row(e, handle) for e in extra if e.get("id") and e.get("view_count") is not None]
+        return {"followers": followers, "videos": vids, "complete": False, "source": "Profil publik"}
     if not short:
         raise SourceError("TikTok: profil tidak bisa dibaca (kemungkinan server diblokir)")
     # 32 bit teratas ID TikTok adalah waktu pembuatan video
@@ -218,9 +231,10 @@ def merge(acc, got, error, old, now):
     vids = []
     for v in got["videos"]:
         p = prev.pop(v["id"], {})
-        vids.append({**p, **{k: x for k, x in v.items() if x is not None}})
+        vids.append({**p, **{k: x for k, x in v.items() if x is not None}, "seen": now})
     if not got["complete"]:
         vids += prev.values()
+    vids = [v for v in vids if v["id"] not in acc.get("hide", [])]
     for v in vids:
         for f in FIELDS:
             v.setdefault(f, None)
@@ -321,6 +335,8 @@ def main():
     THUMBS.mkdir(parents=True, exist_ok=True)
     configs = load(ROOT / "accounts.json", [])
     previous = {a["key"]: a for a in load(OUT / "latest.json", {}).get("accounts", [])}
+    for c in configs:
+        c["known"] = [v["id"] for v in previous.get(f"{c['platform']}:{c['handle'].lower()}", {}).get("videos", []) if v["id"] not in c.get("hide", [])]
     with ThreadPoolExecutor(4) as ex:
         results = list(ex.map(run_one, configs))
         accounts = [merge(c, got, err, previous.get(f"{c['platform']}:{c['handle'].lower()}"), now) for c, (got, err) in zip(configs, results)]

@@ -29,6 +29,12 @@ class Merge(unittest.TestCase):
         got = {"followers": 1, "complete": True, "source": "s", "videos": [{"id": "1", "title": "a", "published": 5, "views": 120}]}
         self.assertEqual(len(C.merge(ACC, got, None, copy.deepcopy(self.old), NOW)["videos"]), 1)
 
+    def test_partial_listing_keeps_missing_and_marks_age(self):
+        got = {"followers": 1, "complete": False, "source": "s", "videos": [{"id": "1", "title": "a", "published": 5, "views": 120}]}
+        r = {v["id"]: v for v in C.merge(ACC, got, None, copy.deepcopy(self.old), NOW)["videos"]}
+        self.assertEqual((r["2"]["views"], r["1"]["seen"], "seen" in r["2"]), (50, NOW, False))
+        self.assertEqual(len(C.merge({**ACC, "hide": ["2"]}, got, None, copy.deepcopy(self.old), NOW)["videos"]), 1)
+
     def test_setup_state(self):
         r = C.merge({"platform": "instagram", "handle": "x"}, None, "SETUP: butuh token", None, NOW)
         self.assertEqual((r["status"], r["message"], r["followers"]), ("setup", "butuh token", None))
