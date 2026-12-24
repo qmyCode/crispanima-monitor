@@ -199,6 +199,7 @@ def instagram_public(acc):
     except ImportError:
         raise SourceError("SETUP: pustaka playwright belum terpasang") from None
     except Exception as e:
+        print("  instagram:", str(e).split("\n")[0][:200])
         raise SourceError(f"SETUP: Chrome gagal membuka Instagram ({type(e).__name__})") from None
     if not vids:
         raise SourceError("SETUP: Instagram meminta login atau memblokir server ini")
