@@ -2,108 +2,73 @@
  "videos": {
   "tiktok:7718712109382601991": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Langsung kasih keanehan: satu saf penuh orang, narasinya 'maju sendiri'. Penasaran sejak detik pertama."
+   "note": "Langsung kasih keanehan: satu saf penuh orang, narasinya 'maju sendiri'. Penasaran sejak detik pertama.",
+   "pace": 2.47
   },
   "tiktok:7716529069453593857": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Rebutan takjil, pengalaman yang hampir semua orang punya. Rasio like dan share tertinggi di akun ini."
+   "note": "Rebutan takjil, pengalaman yang hampir semua orang punya. Rasio like dan share tertinggi di akun ini.",
+   "pace": 2.53
   },
   "tiktok:7717267114343566599": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Suasana kampung gelap, lalu tiga orang yang dibangunin sahur. Tradisi bareng, bukan cerita satu orang."
+   "note": "Suasana kampung gelap, lalu tiga orang yang dibangunin sahur. Tradisi bareng, bukan cerita satu orang.",
+   "pace": 2.44
   },
   "tiktok:7722442762917776658": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Emak dan Ucup soal janji sepeda kalau masuk ranking. Taruhannya jelas di kalimat pertama."
+   "note": "Emak dan Ucup soal janji sepeda kalau masuk ranking. Taruhannya jelas di kalimat pertama.",
+   "pace": 2.27
   },
   "tiktok:7717994082630503687": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Anak-anak ngejar ustadz minta tanda tangan. Nostalgia buku Ramadan."
+   "note": "Anak-anak ngejar ustadz minta tanda tangan. Nostalgia buku Ramadan.",
+   "pace": 2.77
   },
   "tiktok:7722806645826325778": {
    "hook": "Ramai / konflik antar karakter",
-   "note": "Anak-anak berjejer pura-pura tidur, emak mengawasi. Situasinya kebaca tanpa suara."
+   "note": "Anak-anak berjejer pura-pura tidur, emak mengawasi. Situasinya kebaca tanpa suara.",
+   "pace": 1.94
   },
   "tiktok:7719108278097038610": {
    "hook": "Satu karakter sendirian",
-   "note": "Dibuka dengan karakter melambai dan perkenalan. Konfliknya (macet) baru muncul sekitar detik 7."
+   "note": "Dibuka dengan karakter melambai dan perkenalan. Konfliknya (macet) baru muncul sekitar detik 7.",
+   "pace": 2.04
   },
   "tiktok:7717642241136758034": {
    "hook": "Objek / layar",
-   "note": "Dibuka kalender dan kancing celana, tokohnya baru muncul di detik 7."
+   "note": "Dibuka kalender dan kancing celana, tokohnya baru muncul di detik 7.",
+   "pace": 1.95
   },
   "tiktok:7721631044734160135": {
    "hook": "Satu karakter sendirian",
-   "note": "Visual kresek digigit unik, tapi tidak ada lawan main atau konflik."
+   "note": "Visual kresek digigit unik, tapi tidak ada lawan main atau konflik.",
+   "pace": 2.0
   },
   "tiktok:7716895210164374802": {
    "hook": "Objek / layar",
-   "note": "Dibuka layar video call dan peta. Lebih mirip info daripada cerita."
+   "note": "Dibuka layar video call dan peta. Lebih mirip info daripada cerita.",
+   "pace": 2.13
   },
   "tiktok:7722103999524064519": {
    "hook": "Satu karakter sendirian",
-   "note": "Pocong masak nasi itu unik, tapi durasinya 168 detik, paling panjang di akun."
+   "note": "Pocong masak nasi itu unik, tapi durasinya 168 detik, paling panjang di akun.",
+   "pace": 2.08
   },
   "tiktok:7718366396975123720": {
    "hook": "Satu karakter sendirian",
-   "note": "Leluconnya (kaleng isi rengginang) sudah umum, karakternya sendirian."
+   "note": "Leluconnya (kaleng isi rengginang) sudah umum, karakternya sendirian.",
+   "pace": 2.57
   },
   "tiktok:7719475318859255048": {
    "hook": "Satu karakter sendirian",
-   "note": "Dibuka perkenalan tokoh, bukan masalahnya."
+   "note": "Dibuka perkenalan tokoh, bukan masalahnya.",
+   "pace": null
   },
   "tiktok:7719854637116837138": {
    "hook": "Satu karakter sendirian",
-   "note": "Temanya relate, tapi pembukaannya satu orang bingung lalu perkenalan. Layak dibuat ulang dengan pembukaan ramai."
+   "note": "Temanya relate, tapi pembukaannya satu orang bingung lalu perkenalan. Layak dibuat ulang dengan pembukaan ramai.",
+   "pace": null
   }
- },
- "claude": {
-  "date": "2026-12-25",
-  "basis": "14 video TikTok dan 12 Reels Instagram. Claude melihat 8 detik pertama tiap video TikTok (1 gambar per detik), bukan video penuh dan tanpa audio.",
-  "findings": [
-   {
-    "title": "Pembukaan ramai menang di dua platform",
-    "text": "Video yang dibuka dengan banyak orang atau konflik punya median 62 ribu views di TikTok dan 23,5 ribu di Instagram. Yang dibuka satu karakter sendirian: 2,3 ribu di TikTok dan 4,3 ribu di Instagram."
-   },
-   {
-    "title": "Saf maju sendiri juara di dua platform",
-    "text": "331 ribu di Instagram dan 186 ribu di TikTok. Keanehannya terlihat sejak detik pertama, jadi ini contoh pembukaan paling aman untuk ditiru."
-   },
-   {
-    "title": "Judul dan platform bisa mengubah hasil",
-    "text": "Video yang sama dapat 30,5 ribu di Instagram dengan judul Pemburu takjil, tapi cuma 508 di TikTok dengan judul buka puasa gratiss. Coba unggah ulang ke TikTok dengan judul versi Instagram."
-   },
-   {
-    "title": "War takjil paling kuat dorong share",
-    "text": "Like 20,8% dan share 2% dari views, tertinggi di TikTok. Tema takjil juga menang di Instagram, jadi layak dijadikan seri."
-   },
-   {
-    "title": "Seri Ucup dan Emak menjanjikan",
-    "text": "Pembagian rapot dan pura-pura tidur sama-sama di atas 23 ribu di Instagram, dan rapot tembus 45 ribu di TikTok. Tema keluarga bisa jadi penerus setelah musim Ramadan."
-   },
-   {
-    "title": "Rapot cuma 1 view di YouTube",
-    "text": "Video yang sama ramai di TikTok dan Instagram, sementara Shorts lain di channel ini ada yang tembus 1,2 ribu. Cek visibilitas dan pembatasannya di YouTube Studio."
-   }
-  ],
-  "ideas": [
-   {
-    "title": "Emak vs Ucup: disuruh ke warung, kembaliannya kurang",
-    "why": "Pakai duo yang sedang naik. Buka dengan emak menghitung kembalian dan Ucup keringetan."
-   },
-   {
-    "title": "War baju Lebaran di pasar",
-    "why": "Turunan war takjil: rebutan, ramai, pengalaman bersama. Buka dengan dua emak menarik baju yang sama."
-   },
-   {
-    "title": "Satu masjid salah ambil sendal",
-    "why": "Buat ulang tema sendal yang cuma dapat 493 views, kali ini dibuka dengan kerumunan jamaah rebutan sendal."
-   },
-   {
-    "title": "Bagi THR: sepupu antre, om pura-pura tidur",
-    "why": "Gabungan format berjejer dari pura-pura tidur dengan tema Lebaran. Situasinya kebaca tanpa suara."
-   }
-  ],
-  "caveat": "Ini pola dari belasan video, bukan bukti sebab-akibat, dan ada pengecualian seperti Pemburu takjil. Kategori pembukaan ditentukan Claude setelah melihat views TikTok, jadi uji di 4 sampai 6 video berikutnya."
  }
 }

@@ -254,6 +254,9 @@ def merge(acc, got, error, old, now):
     vids = []
     for v in got["videos"]:
         p = prev.pop(v["id"], {})
+        # RSS YouTube bergantian mengirim angka lama; penurunan di bawah 2% dianggap cache, bukan views yang hilang
+        if acc["platform"] == "youtube" and v.get("views") is not None and 0.98 * (p.get("views") or 0) <= v["views"] < (p.get("views") or 0):
+            v = {**v, "views": p["views"]}
         vids.append({**p, **{k: x for k, x in v.items() if x is not None}, "seen": now})
     if not got["complete"]:
         vids += prev.values()
@@ -401,7 +404,7 @@ def main():
 
     hist = update_history(load(OUT / "history.json", {"accounts": {}, "videos": {}}), accounts, now)
     notes = load(ROOT / "data" / "notes.json", {})
-    latest = {"generated": now, "accounts": accounts, "analysis": analyze(accounts, hist, notes, now), "claude": notes.get("claude")}
+    latest = {"generated": now, "accounts": accounts, "analysis": analyze(accounts, hist, notes, now)}
     (OUT / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), "utf8")
     (OUT / "history.json").write_text(dump_lines(hist), "utf8")
     for a in accounts:

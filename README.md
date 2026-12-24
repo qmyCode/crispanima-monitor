@@ -63,4 +63,4 @@ python scripts/collect.py
 python -m http.server 8000 --directory site
 ```
 
-Temuan tertulis dan kategori pembukaan video ada di `data/notes.json`. Bagian itu tidak berubah sendiri; angka, peringkat, label, dan pola lainnya otomatis.
+Bedah video, temuan, dan ide ada di `site/data/bedah.json`; kategori pembukaan dan tempo narasi ada di `data/notes.json`. Bagian itu tidak berubah sendiri; angka, peringkat, label, dan pola lainnya otomatis.

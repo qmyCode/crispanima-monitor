@@ -1,7 +1,7 @@
 "use strict";
 const POLL_MS = 60000;
 const NAMES = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
-const state = { data: null, hist: null, failed: false, sort: "published", label: "", q: "", metric: "views" };
+const state = { data: null, hist: null, bedah: null, failed: false, sort: "published", label: "", q: "", metric: "views" };
 const $ = s => document.querySelector(s);
 const nf = new Intl.NumberFormat("id-ID"), cf = new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 });
 const df = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
@@ -67,7 +67,7 @@ function kpis(accs) {
       h("dd", null, d == null ? note : [h("span", { class: d > 0 ? "up" : "" }, (d > 0 ? "+" : "") + full(d)), " dalam 24 jam"]));
   };
   const v = sum(vs, "views"), l = sum(vs, "likes"), wait = "Tren 24 jam muncul besok";
-  return h("dl", { class: "card kpis" }, cell("Followers", fol, 1, wait), cell("Total views", v, 2, wait), cell("Total likes", l, 3, wait),
+  return h("dl", { class: "kpis" }, cell("Views", v, 2, wait), cell("Followers", fol, 1, wait), cell("Likes", l, 3, wait),
     cell("Video", vs.length, 0, vs.length ? "Rata-rata " + short(Math.round((v || 0) / vs.length)) + " views" : "Belum ada data"));
 }
 function notices(accs) {
@@ -86,23 +86,42 @@ function bars(rows) {
     h("span", { class: "track" }, h("span", { class: "seg", style: `width:calc((100% - 64px)*${r.total / max})` },
       r.parts.filter(p => p.v > 0).map(p => h("i", { class: p.c, style: `flex:${p.v} 0 0` }))), h("span", { class: "num" }, short(r.total))))));
 }
-function contentCard() {
-  const by = Object.fromEntries(videosOf(state.data.accounts).map(v => [v.key, v]));
-  const groups = [...state.data.analysis.content].sort((a, b) => b.views - a.views).slice(0, 12);
-  return h("section", { class: "card" }, h("h2", null, "Views per konten, semua platform"),
-    h("p", { class: "sub" }, "Video yang sama di platform berbeda digabung jadi satu batang."),
-    legend([...new Set(groups.flatMap(g => g.keys.map(k => by[k].platform)))]),
-    bars(groups.map(g => {
-      const vs = g.keys.map(k => by[k]);
-      return { name: clean(g.title), total: g.views, parts: vs.map(v => ({ c: v.platform, v: v.views || 0 })),
-        tip: [clean(g.title), ...vs.map(v => `${NAMES[v.platform]}: ${full(v.views)} views`)].join("\n") };
-    })));
+function section(title, sub, ...kids) {
+  return h("section", null, h("div", { class: "sec-head" }, h("h2", null, title), sub && h("p", { class: "sub" }, sub)), h("div", { class: "sec-body" }, kids));
 }
-function accountBars(a) {
-  const vs = videosOf([a]).sort((x, y) => y.views - x.views).slice(0, 12);
-  return h("section", { class: "card" }, h("h2", null, "Views per video"), h("p", { class: "sub" }, "Diurutkan dari yang paling banyak ditonton."),
-    bars(vs.map(v => ({ name: clean(v.title), total: v.views || 0, parts: [{ c: a.platform, v: v.views || 0 }],
-      tip: `${clean(v.title)}\n${full(v.views)} views\nTayang ${v.published ? df.format(v.published * 1000) : "–"}` }))));
+const hasBedah = key => Boolean(state.bedah?.videos[key]);
+/* Tiap konten = satu kolom: batang views dengan thumbnail di atasnya, urut tanggal tayang. */
+function lineup(items) {
+  const max = Math.max(1, ...items.map(i => i.total)), H = 230, platforms = [...new Set(items.flatMap(i => i.vs.map(v => v.platform)))];
+  const box = h("div", { class: "lineup", tabindex: "0", role: "region", "aria-label": "Views tiap video, urut tanggal tayang" }, h("ol", null, items.map(i => {
+    const lead = i.vs.find(v => hasBedah(v.key)), pic = i.vs.find(v => v.thumb) || i.vs[0];
+    const inner = [h("span", { class: "val num" }, short(i.total)), thumb(pic),
+      h("span", { class: "stack", style: `height:${Math.max(3, Math.round(H * i.total / max))}px` }, i.vs.filter(v => v.views).map(v => h("i", { class: v.platform, style: `flex:${v.views} 0 0` }))),
+      h("span", { class: "day" }, i.date ? df.format(i.date * 1000) : "")];
+    const t = tipOn([i.title, ...i.vs.map(v => `${NAMES[v.platform]}: ${full(v.views)} views`)].join("\n"));
+    const label = `${i.title}, ${full(i.total)} views`;
+    return h("li", null, lead ? h("a", { href: "#bedah/" + lead.key, "aria-label": label + ", buka bedah video", ...t }, inner) : h("a", { href: i.vs[0].url, target: "_blank", rel: "noopener", "aria-label": label, ...t }, inner));
+  })));
+  requestAnimationFrame(() => { box.scrollLeft = box.scrollWidth; });
+  return h("div", { class: "hero-chart" }, legend(platforms), box, h("p", { class: "hint" }, "Klik satu video untuk melihat bedahnya."));
+}
+function lineupAll(accs) {
+  const by = Object.fromEntries(videosOf(accs).map(v => [v.key, v]));
+  return lineup(state.data.analysis.content.map(g => {
+    const vs = g.keys.map(k => by[k]).filter(Boolean), dates = vs.map(v => v.published).filter(Boolean);
+    return { title: clean(g.title), vs, total: vs.reduce((n, v) => n + (v.views || 0), 0), date: dates.length ? Math.min(...dates) : 0 };
+  }).filter(i => i.vs.length).sort((x, y) => x.date - y.date).slice(-24));
+}
+function compare() {
+  const by = Object.fromEntries(videosOf(state.data.accounts).map(v => [v.key, v])), ps = [...new Set(state.data.accounts.map(a => a.platform))];
+  const rows = state.data.analysis.content.filter(g => g.keys.length > 1).sort((a, b) => b.views - a.views);
+  if (!rows.length) return null;
+  return section("Video yang sama, platform beda", "Kotak kuning adalah platform tempat video itu paling banyak ditonton.",
+    h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Perbandingan platform" }, h("table", { class: "cmp" }, h("thead", null, h("tr", null, h("th", null, "Video"), ps.map(p => h("th", { class: "r" }, h("span", { class: "plat" }, dot(p), NAMES[p]))))),
+      h("tbody", null, rows.map(g => {
+        const vs = g.keys.map(k => by[k]), top = Math.max(...vs.map(v => v.views || 0));
+        return h("tr", null, h("td", null, clean(g.title)), ps.map(p => { const v = vs.find(x => x.platform === p); return h("td", { class: "r" }, v ? h("span", { class: v.views === top && top > 0 ? "win" : "" }, full(v.views)) : h("span", { class: "dim" }, "–")); }));
+      })))));
 }
 function lineChart(rows, col, platform, name) {
   const W = 320, H = 150, L = 46, B = 20, T = 12, pts = rows.filter(r => r[col] != null);
@@ -127,10 +146,10 @@ function lineChart(rows, col, platform, name) {
 function growth(accs) {
   const col = { followers: 1, views: 2, likes: 3 }[state.metric];
   const charts = accs.map(a => [a, (state.hist?.accounts[a.key] || []).filter(r => r[col] != null)]).filter(([, r]) => r.length > 1 && r.at(-1)[0] - r[0][0] >= 1800);
-  return h("section", { class: "card" }, h("div", { class: "head" }, h("div", null, h("h2", null, "Pertumbuhan"), h("p", { class: "sub" }, "Skala tiap akun berbeda, jadi bandingkan bentuk garisnya, bukan tingginya.")),
-    h("label", { class: "f" }, "Tampilkan", h("select", { id: "metric", onchange: e => { state.metric = e.target.value; render(); } },
+  return section("Pertumbuhan", "Skala tiap akun berbeda, jadi bandingkan bentuk garisnya, bukan tingginya.",
+    charts.length ? [h("div", { class: "tools" }, h("label", { class: "f" }, "Tampilkan", h("select", { id: "metric", onchange: e => { state.metric = e.target.value; render(); } },
       [["views", "Views"], ["followers", "Followers"], ["likes", "Likes"]].map(([v, t]) => h("option", { value: v, selected: v === state.metric }, t))))),
-    charts.length ? h("div", { class: "multi" }, charts.map(([a, r]) => h("div", null, h("h3", { class: "plat" }, dot(a.platform), `${NAMES[a.platform]} @${a.handle}`), lineChart(r, col, a.platform, a.handle))))
+      h("div", { class: "multi" }, charts.map(([a, r]) => h("div", null, h("h3", { class: "plat" }, dot(a.platform), `${NAMES[a.platform]} @${a.handle}`), lineChart(r, col, a.platform, a.handle))))]
       : h("p", { class: "empty" }, "Riwayat baru mulai direkam. Garis muncul setelah ada dua pengambilan data dengan jarak minimal 30 menit."));
 }
 const SORTS = { published: ["Terbaru", v => v.published], views: ["Views", v => v.views], views_24h: ["Views 24 jam", v => v.views_24h], like_rate: ["Like rate", v => v.like_rate], share_rate: ["Share rate", v => v.share_rate], retention: ["Retention", v => v.retention?.avg_percent] };
@@ -147,13 +166,13 @@ function table(accs) {
   const fill = () => {
     const rows = rowsFor(all);
     body.replaceChildren(...(rows.length ? rows.map(v => h("tr", null,
-      h("td", null, h("div", { class: "vid" }, thumb(v), h("div", null, h("a", { href: v.url, target: "_blank", rel: "noopener" }, clean(v.title)),
-        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` · ${v.published ? df.format(v.published * 1000) : "–"}${v.duration ? ` · ${v.duration} dtk` : ""}`), v.seen && state.data.generated - v.seen > 10800 && h("small", null, `Angka terakhir: ${ago(v.seen)}`)))),
+      h("td", null, h("div", { class: "vid" }, thumb(v), h("div", null, h("a", hasBedah(v.key) ? { href: "#bedah/" + v.key } : { href: v.url, target: "_blank", rel: "noopener" }, clean(v.title)),
+        h("small", null, h("span", { class: "plat" }, dot(v.platform), NAMES[v.platform]), ` ${v.published ? df.format(v.published * 1000) : ""}${v.duration ? `, ${v.duration} detik` : ""}`), v.seen && state.data.generated - v.seen > 10800 && h("small", null, `Angka terakhir: ${ago(v.seen)}`)))),
       h("td", { class: "r" }, full(v.views)), h("td", { class: "r" }, v.views_24h == null ? "–" : "+" + full(v.views_24h)), h("td", { class: "r" }, v.multiple == null ? "–" : nf.format(v.multiple) + "×"),
       h("td", { class: "r" }, pct(v.like_rate)), h("td", { class: "r" }, pct(v.share_rate)), h("td", { class: "r" }, ret(v)), h("td", null, tags(v)))) : [h("tr", null, h("td", { colspan: 8, class: "dim" }, "Tidak ada video yang cocok. Coba hapus filternya."))]));
   };
   fill();
-  return h("section", { class: "card" }, h("h2", null, "Semua video"), h("div", { class: "tools" },
+  return section("Semua video", "Like dan share dihitung dari views. Kolom vs median membandingkan video dengan median akunnya sendiri.", h("div", { class: "tools" },
     h("label", { class: "f" }, "Cari judul", h("input", { id: "q", type: "search", value: state.q, oninput: e => { state.q = e.target.value; fill(); } })),
     h("label", { class: "f" }, "Urutkan", h("select", { id: "sort", onchange: e => { state.sort = e.target.value; fill(); } }, Object.entries(SORTS).map(([k, [t]]) => h("option", { value: k, selected: k === state.sort }, t)))),
     h("label", { class: "f" }, "Label", h("select", { id: "label", onchange: e => { state.label = e.target.value; fill(); } }, h("option", { value: "" }, "Semua"), labels.map(l => h("option", { value: l, selected: l === state.label }, l))))),
@@ -164,44 +183,68 @@ function table(accs) {
 /* halaman */
 function overview() {
   const accs = state.data.accounts;
-  return [h("div", null, h("h1", null, "Semua akun"), h("p", { class: "sub" }, `Gabungan ${accs.length} akun.`)), notices(accs), kpis(accs), contentCard(), growth(accs), table(accs)];
+  return [h("h1", null, `${short(sum(videosOf(accs), "views"))} views dari ${state.data.analysis.content.length} cerita`), lineupAll(accs), kpis(accs), notices(accs), compare(), growth(accs), table(accs)];
 }
 function account(a) {
   return [h("div", null, h("h1", null, `${NAMES[a.platform]} @${a.handle}`), h("p", { class: "sub" }, a.updated ? `Sumber: ${a.source}. Diperbarui ${ago(a.updated)}.` : "Belum ada data.")),
-    notices([a]), a.videos.length ? [kpis([a]), accountBars(a), growth([a]), table([a])] : null];
+    notices([a]), a.videos.length ? [lineupAll([a]), kpis([a]), growth([a]), table([a])] : null];
 }
-function winners(keys, by, big) {
-  return h("ol", { class: "winners" }, keys.map(k => by[k]).map(v => h("li", null, thumb(v), h("div", null, h("h3", null, h("a", { href: v.url, target: "_blank", rel: "noopener" }, clean(v.title))),
-    v.note && h("p", null, v.note), tags(v)), h("div", { class: "big" }, big(v)))));
+const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+function meters(v, a) {
+  const med = f => { const x = a.videos.map(y => y[f]).filter(n => n != null).sort((p, q) => p - q); return x.length ? (x[(x.length - 1) >> 1] + x[x.length >> 1]) / 2 : null; };
+  const row = (t, f, fmt) => {
+    if (v[f] == null) return null;
+    const m = med(f), max = Math.max(...a.videos.map(y => y[f] || 0), 1e-9);
+    return h("div", { class: "meter", title: `Median akun: ${fmt(m)}` }, h("span", null, t), h("span", { class: "rail" }, h("i", { style: `width:${100 * v[f] / max}%` }), h("b", { style: `left:${100 * m / max}%` })), h("span", { class: "num" }, fmt(v[f])));
+  };
+  return h("div", { class: "meters" }, row("Views", "views", short), row("Like", "like_rate", pct), row("Share", "share_rate", pct), row("Save", "save_rate", pct), row("Kata per detik", "pace", n => nf.format(n)),
+    h("p", { class: "hint" }, "Garis tegak adalah median akun. Panjang penuh adalah video terbaik di akun."));
 }
-function analysis() {
-  const { accounts, analysis: an, claude: c } = state.data, by = Object.fromEntries(videosOf(accounts).map(v => [v.key, v]));
-  const pats = Object.entries(an.patterns).flatMap(([k, ps]) => ps.map(p => [accounts.find(a => a.key === k), p]));
-  return [h("div", null, h("h1", null, "Analisis video"), h("p", { class: "sub" }, "Apa yang berhasil, dan apa yang layak dibuat berikutnya.")),
-    c && h("section", { class: "card" }, h("h2", null, "Temuan Claude"), h("p", { class: "sub" }, `Ditulis ${df.format(new Date(c.date))}. Dasar: ${c.basis}`),
-      h("div", { class: "points" }, c.findings.map(f => h("div", null, h("h3", null, f.title), h("p", null, f.text)))), h("p", { class: "empty" }, c.caveat)),
-    c && h("section", { class: "card" }, h("h2", null, "Ide video berikutnya"), h("ol", { class: "points" }, c.ideas.map(f => h("li", null, h("h3", null, f.title), h("p", null, f.why))))),
-    h("section", { class: "card" }, h("h2", null, "High views"), h("p", { class: "sub" }, "Lima video teratas, diperbarui otomatis."),
-      winners(an.top_views, by, v => [short(v.views), h("small", null, v.multiple ? `${nf.format(v.multiple)}× median` : "views")])),
-    h("section", { class: "card" }, h("h2", null, "High retention"),
-      an.retention_count ? [h("p", { class: "sub" }, `Data tersedia untuk ${an.retention_count} dari ${an.video_count} video.`), winners(an.top_retention, by, v => [ret(v), h("small", null, `${nf.format(v.retention.avg_seconds ?? 0)} dtk, ${v.retention.source}`)])]
-        : [h("p", { class: "empty" }, "Belum ada data retention. Angka ini cuma ada di dalam akun lu, jadi dashboard tidak menebaknya dari like atau views."),
-          h("details", null, h("summary", null, "Cara mengisinya"), h("ul", null,
-            h("li", null, "TikTok: buka TikTok Studio, pilih video, salin rata-rata waktu tonton ke ", h("code", null, "data/retention.csv"), "."),
-            h("li", null, "YouTube: isi file yang sama dari YouTube Studio, atau sambungkan YouTube Analytics sesuai README supaya otomatis."),
-            h("li", null, "Instagram: isi file yang sama dari Insights, atau pasang token API supaya otomatis.")))]),
-    pats.length > 0 && h("section", { class: "card" }, h("h2", null, "Pola yang terlihat"), h("p", { class: "sub" }, "Median views per kelompok. Kelompok dengan 1 atau 2 video belum bisa dijadikan patokan."),
+function storyboard(v, b) {
+  const id = v.key.split(":")[1], long = v.duration || Math.max(...b.beats.map(x => x.t)) + 8;
+  const at = (x, w) => `left:${100 * x / long}%` + (w ? `;width:${100 * w / long}%` : "");
+  return h("div", { class: "board" },
+    h("div", { class: "time", "aria-hidden": "true" }, b.risk && h("i", { class: "risk", style: at(b.risk[0], b.risk[1] - b.risk[0]) }), b.beats.map(x => h("i", { class: "tick", style: at(x.t) }))),
+    h("ol", { class: "frames" }, b.beats.map((x, i) => h("li", null, h("img", { src: `frames/${id}_${i}.jpg`, alt: "", loading: "lazy", width: 300, height: 533 }), h("p", null, h("strong", null, `${mmss(x.t)} ${x.label}`), x.text)))));
+}
+function bedah(key) {
+  const d = state.bedah, accs = state.data.accounts, by = Object.fromEntries(videosOf(accs).map(v => [v.key, v]));
+  const keys = Object.keys(d?.videos || {}).filter(k => by[k]).sort((a, b) => by[b].views - by[a].views);
+  if (!keys.length) return [h("h1", null, "Bedah video"), h("p", { class: "empty" }, "Belum ada video yang dibedah.")];
+  const k = keys.includes(key) ? key : keys[0], v = by[k], b = d.videos[k], c = d.claude, acc = accs.find(a => a.videos.some(x => x.key === k));
+  const ig = state.data.analysis.content.find(g => g.keys.includes(k)).keys.filter(x => x !== k).map(x => by[x]);
+  const pats = Object.entries(state.data.analysis.patterns).flatMap(([a, ps]) => ps.map(p => [accs.find(x => x.key === a), p]));
+  const an = state.data.analysis;
+  return [h("div", null, h("h1", null, c.headline), h("p", { class: "sub" }, c.basis)),
+    h("ul", { class: "findings" }, c.findings.map(f => h("li", null, h("h2", null, f.title), h("p", null, f.text), h("p", { class: "do" }, f.do)))),
+    h("p", { class: "sub" }, c.caveat),
+    h("section", { class: "wide", id: "video" }, h("h2", null, "Bedah tiap video"),
+      h("nav", { class: "picker", "aria-label": "Pilih video" }, keys.map(x => h("a", { href: "#bedah/" + x, "aria-current": x === k ? "true" : null }, thumb(by[x]), h("span", null, clean(by[x].title), h("small", null, short(by[x].views) + " views"))))),
+      h("article", null, h("div", { class: "v-head" }, h("h3", null, clean(v.title)), h("p", { class: "quote" }, `“${b.hook}”`), tags(v),
+        h("p", { class: "sub" }, `TikTok ${df.format(v.published * 1000)}, ${v.duration} detik. `, ig.map(x => `${NAMES[x.platform]}: ${full(x.views)} views. `), h("a", { href: v.url, target: "_blank", rel: "noopener" }, "Tonton di TikTok"))),
+        storyboard(v, b),
+        h("div", { class: "why" }, h("div", null, h("h4", null, "Kenapa hasilnya begini"), h("ul", null, b.why.map(t => h("li", null, t)))),
+          h("div", null, b.risk && [h("h4", null, `Rawan ditinggal, ${mmss(b.risk[0])} sampai ${mmss(b.risk[1])}`), h("p", null, b.risk[2])], h("h4", null, "Kalau dibuat lagi"), h("p", null, b.fix)),
+          h("div", null, h("h4", null, "Dibanding video lain"), meters(v, acc))))),
+    section("Video berikutnya", "Lima ide yang memakai pola terkuat, siap dijadikan naskah.", h("div", { class: "ideas" }, c.ideas.map((f, i) => h("details", { open: i === 0 }, h("summary", null, h("span", null, f.title), h("small", null, `Turunan ${f.from}`)),
+      h("p", { class: "quote" }, `“${f.hook}”`), h("dl", null, h("dt", null, "Frame pertama"), h("dd", null, f.open), h("dt", null, "Panjang"), h("dd", null, f.length), h("dt", null, "Alasannya"), h("dd", null, f.why)),
+      h("ol", { class: "plan" }, f.beats.map(([t, x]) => h("li", null, h("strong", null, mmss(t)), x))))))),
+    section("Yang perlu diuji", "Supaya dugaan di atas jadi bukti.", h("ul", { class: "tests" }, c.tests.map(t => h("li", null, h("h3", null, t.title), h("p", null, t.text))))),
+    pats.length > 0 && section("Pola angka", "Median views per kelompok, dihitung ulang tiap data masuk. Angka dalam kurung adalah jumlah video.",
       h("div", { class: "multi" }, pats.map(([a, p]) => h("div", null, h("h3", { class: "plat" }, dot(a.platform), `${p.name}, ${NAMES[a.platform]}`),
-        bars(p.rows.map(r => ({ name: r.label, sub: `(${r.n})`, total: r.median, parts: [{ c: a.platform, v: r.median }], tip: `${r.label}\nMedian ${full(r.median)} views dari ${r.n} video` })))))))];
+        bars(p.rows.map(r => ({ name: r.label, sub: `(${r.n})`, total: r.median, parts: [{ c: a.platform, v: r.median }], tip: `${r.label}\nMedian ${full(r.median)} views dari ${r.n} video` }))))))),
+    section("Retention", an.retention_count ? `Data tersedia untuk ${an.retention_count} dari ${an.video_count} video.` : "Belum ada data. Angka ini cuma ada di dalam akun, jadi dashboard tidak menebaknya.",
+      an.retention_count ? h("ol", { class: "ret" }, an.top_retention.map(x => by[x]).map(x => h("li", null, h("span", null, clean(x.title)), h("strong", { class: "num" }, ret(x)), h("small", null, `${nf.format(x.retention.avg_seconds ?? 0)} detik, ${x.retention.source}`))))
+        : h("p", { class: "empty" }, "Buka TikTok Studio, pilih video, lalu salin rata-rata waktu tonton ke ", h("code", null, "data/retention.csv"), ". Titik rawan di atas bisa langsung dicek kebenarannya."))];
 }
 
 function render() {
   if (!state.data) return;
   hideTip();
   const accs = state.data.accounts, id = decodeURIComponent(location.hash.slice(1)) || "semua", acc = accs.find(a => a.key === id);
-  const page = id === "analisis" ? analysis() : acc ? account(acc) : overview(), current = id === "analisis" || acc ? id : "semua";
-  const link = (k, ...kids) => h("a", { href: "#" + k, "aria-current": k === current ? "page" : null }, kids);
-  $("#nav").replaceChildren(link("semua", "Semua akun"), ...accs.map(a => link(a.key, dot(a.platform), h("span", null, NAMES[a.platform], h("small", null, "@" + a.handle)))), link("analisis", "Analisis video"));
+  const deep = id === "analisis" || id.startsWith("bedah"), page = deep ? bedah(id.split("/")[1]) : acc ? account(acc) : overview(), current = deep ? "bedah" : acc ? id : "semua";
+  const link = (k, ...kids) => h("a", { href: "#" + k, "aria-current": k === current ? "page" : null }, kids), many = p => accs.filter(a => a.platform === p).length > 1;
+  $("#nav").replaceChildren(link("semua", "Semua"), ...accs.map(a => link(a.key, dot(a.platform), many(a.platform) ? "@" + a.handle : NAMES[a.platform])), link("bedah", "Bedah video"));
   const focus = document.activeElement?.id;
   $("#main").replaceChildren(...page.flat(9).filter(Boolean));
   if (["metric", "sort", "label", "q"].includes(focus)) document.getElementById(focus)?.focus();
@@ -216,7 +259,7 @@ async function load() {
   try {
     const get = async f => { const r = await fetch(`data/${f}.json?t=${Date.now()}`, { cache: "no-store" }); if (!r.ok) throw Error(r.status); return r.json(); };
     const data = await get("latest"), fresh = data.generated !== state.data?.generated;
-    if (fresh) { state.hist = await get("history"); state.data = data; }
+    if (fresh) { [state.hist, state.bedah] = await Promise.all([get("history"), get("bedah").catch(() => state.bedah)]); state.data = data; }
     state.failed = false;
     // Jangan bongkar halaman saat orang sedang mengetik pencarian.
     if (fresh && document.activeElement?.id !== "q") render();
@@ -226,12 +269,18 @@ async function load() {
   }
   freshness();
 }
-addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+addEventListener("hashchange", () => {
+  const y = scrollY, stay = $(".picker") && location.hash.startsWith("#bedah/"), x = $(".picker")?.scrollLeft;
+  render();
+  if (stay) { scrollTo(0, y); $(".picker").scrollLeft = x; $('.picker [aria-current]')?.focus({ preventScroll: true }); }
+  else if (location.hash.startsWith("#bedah/")) $("#video")?.scrollIntoView();
+  else scrollTo(0, 0);
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 $("#theme").addEventListener("click", () => {
   const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
 });
-load();
+load().then(() => { if (location.hash.startsWith("#bedah/")) $("#video")?.scrollIntoView(); });
 setInterval(() => { if (!document.hidden) load(); }, POLL_MS);

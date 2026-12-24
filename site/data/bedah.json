@@ -1,0 +1,849 @@
+{
+ "claude": {
+  "date": "2026-12-25",
+  "basis": "Claude membaca transkrip narasi 12 video TikTok, menghitung kecepatannya, dan melihat cuplikan gambar dari 14 video. Dua video tanpa transkrip dinilai dari gambar dan teks di layar. Audio tidak didengarkan.",
+  "headline": "Yang meledak itu cepat, ramai, dan membalik keadaan di akhir",
+  "findings": [
+   {
+    "title": "Narasi cepat menang",
+    "text": "Video dengan narasi 2,2 kata per detik ke atas punya median sekitar 62 ribu views di TikTok. Yang lebih pelan sekitar 4,6 ribu. Lima dari enam video cepat ada di papan atas.",
+    "do": "Target 160 sampai 180 kata untuk video 70 detik."
+   },
+   {
+    "title": "Pembukaan ramai menang di dua platform",
+    "text": "Dibuka dengan banyak orang atau konflik: median 62 ribu di TikTok dan 23,5 ribu di Instagram. Dibuka satu karakter sendirian: 2,3 ribu dan 4,3 ribu.",
+    "do": "Frame pertama minimal dua karakter yang bereaksi satu sama lain."
+   },
+   {
+    "title": "Yang dibagikan punya pembalikan hangat",
+    "text": "Dua share rate tertinggi, war takjil (2%) dan pura-pura tidur (1%), sama-sama ditutup dengan lawan yang berbalik peran. Kevin ternyata nungguin, emak ternyata ikut pura-pura.",
+    "do": "Tulis 8 detik terakhir dulu, baru sisanya."
+   },
+   {
+    "title": "Penjelasan panjang menahan views",
+    "text": "Dua video dengan penjelasan di atas 20 detik, buka puasa di jalan dan buka puasa jam berapa, mentok di bawah 7 ribu. Di lima video teratas, penjelasannya paling lama 16 detik.",
+    "do": "Maksimal 12 detik, dan tiap kalimat ganti gambar."
+   },
+   {
+    "title": "Rumus saja nggak cukup",
+    "text": "Kaleng biskuit punya tempo dan struktur yang sama dengan saf maju sendiri, tapi cuma 2,1 ribu views. Bedanya, semua orang sudah tahu jawabannya.",
+    "do": "Sebelum produksi, tes kalimat pertama ke satu orang. Kalau dia langsung tahu jawabannya, ganti."
+   }
+  ],
+  "caveat": "Ini pola dari 14 video, bukan bukti sebab-akibat. Titik rawan dibaca dari naskah, bukan dari data retention. Kategorinya dibuat setelah hasil views diketahui, jadi anggap sebagai dugaan yang perlu diuji.",
+  "ideas": [
+   {
+    "title": "Bayu vs Kevin: war baju Lebaran",
+    "from": "war takjil",
+    "length": "70 detik, sekitar 175 kata",
+    "hook": "Setiap mau Lebaran, baju yang paling diperebutkan justru yang nggak ada yang mau pakai.",
+    "open": "Dua orang menarik baju koko yang sama dari dua sisi, di tengah pasar yang penuh.",
+    "beats": [
+     [
+      0,
+      "Rebutan baju, belum dijelaskan kenapa"
+     ],
+     [
+      8,
+      "Tiga hari berturut-turut Bayu kalah cepat"
+     ],
+     [
+      25,
+      "Lawannya Kevin lagi, padahal nggak Lebaran"
+     ],
+     [
+      45,
+      "Baju terakhir robek jadi dua"
+     ],
+     [
+      60,
+      "Kevin beli buat seragaman foto satu gang, termasuk Bayu"
+     ]
+    ],
+    "why": "Rivalnya sudah dikenal, polanya ronde demi ronde, dan penutupnya hangat."
+   },
+   {
+    "title": "Satu masjid pakai sandal yang salah",
+    "from": "misteri hilangnya sendal",
+    "length": "65 detik, sekitar 165 kata",
+    "hook": "Di masjid ini, nggak ada satu orang pun yang pulang pakai sandalnya sendiri.",
+    "open": "Lima puluh sandal biru yang sama persis, satu kampung berdiri bingung.",
+    "beats": [
+     [
+      0,
+      "Kerumunan bingung depan tangga masjid"
+     ],
+     [
+      8,
+      "Satu orang salah ambil di hari pertama"
+     ],
+     [
+      22,
+      "Efek domino: malam ke-3, ke-7, ke-15"
+     ],
+     [
+      42,
+      "Udin menandai sandalnya, besoknya semua ikut menandai"
+     ],
+     [
+      56,
+      "Malam terakhir semua tukar balik, sisa satu sandal ustadz"
+     ]
+    ],
+    "why": "Tema lama dengan like rate 6,9%, kali ini dibuka dari gambar terbaiknya."
+   },
+   {
+    "title": "Emak dan Ucup: kembalian kurang seribu",
+    "from": "pura-pura tidur",
+    "length": "80 detik, sekitar 190 kata",
+    "hook": "Emak gua bisa tahu uang kembalian kurang seribu, dari suara langkah kaki.",
+    "open": "Emak menyodorkan telapak tangan, Ucup keringetan, adiknya mengunyah permen di belakang.",
+    "beats": [
+     [
+      0,
+      "Emak menadah tangan tanpa bicara"
+     ],
+     [
+      10,
+      "Alasan pertama: jatuh di got"
+     ],
+     [
+      26,
+      "Emak ngajak cari bareng ke got"
+     ],
+     [
+      44,
+      "Alasannya makin besar, warung ikut dipanggil"
+     ],
+     [
+      66,
+      "Ternyata Ucup beli permen buat ulang tahun emak, emak sudah tahu"
+     ]
+    ],
+    "why": "Duo yang sedang naik, dengan emak yang selalu selangkah lebih pintar."
+   },
+   {
+    "title": "Antrean THR yang makin panjang",
+    "from": "tanda tangan ustadz",
+    "length": "65 detik, sekitar 170 kata",
+    "hook": "Tiap Lebaran, om gua punya keponakan yang nggak pernah dia kenal.",
+    "open": "Antrean anak dari ruang tamu sampai ke jalan, om pura-pura tidur di sofa.",
+    "beats": [
+     [
+      0,
+      "Antrean panjang, om merem"
+     ],
+     [
+      7,
+      "Jam 8 tiga anak, amplopnya tebal"
+     ],
+     [
+      22,
+      "Jam 10 satu RT, amplop makin tipis"
+     ],
+     [
+      40,
+      "Isinya tinggal permen, lalu kupon"
+     ],
+     [
+      56,
+      "Anak terakhir malah ngasih om amplop, isinya dua ribu"
+     ]
+    ],
+    "why": "Lelucon visual yang mengecil bertahap, seperti tanda tangan jadi titik."
+   },
+   {
+    "title": "Mudik: yang duluan berangkat, yang terakhir sampai",
+    "from": "saf maju sendiri",
+    "length": "70 detik, sekitar 175 kata",
+    "hook": "Ada keluarga yang berangkat mudik paling pagi, tapi sampainya selalu paling akhir.",
+    "open": "Mobil penuh sesak sampai atap, satu keluarga melambai, tetangga masih pakai handuk.",
+    "beats": [
+     [
+      0,
+      "Berangkat jam 3 pagi dengan bangga"
+     ],
+     [
+      10,
+      "Berhenti pertama: ketinggalan galon"
+     ],
+     [
+      24,
+      "Berhenti ke-2, ke-5, ke-9"
+     ],
+     [
+      42,
+      "Kenapa: tiap berhenti 5 menit, macetnya nambah sejam"
+     ],
+     [
+      60,
+      "Sampai kampung, tetangga yang tadi handukan sudah bantu masak"
+     ]
+    ],
+    "why": "Kalimat pembuka yang terdengar mustahil, dengan hitungan yang terus naik."
+   }
+  ],
+  "tests": [
+   {
+    "title": "Upload ulang buka puasa gratiss ke TikTok",
+    "text": "Pakai judul Pemburu takjil. Naik jauh di atas 508 views berarti judul dan waktu tayang yang bermasalah, bukan ceritanya."
+   },
+   {
+    "title": "Dua video cepat, dua video pelan",
+    "text": "Di 4 video berikutnya, buat dua dengan 2,5 kata per detik dan dua dengan 2 kata per detik, temanya sama-sama keluarga. Bandingkan setelah 72 jam."
+   },
+   {
+    "title": "Cek Rapot di YouTube Studio",
+    "text": "Masih 1 view, padahal di TikTok 45 ribu. Lihat visibilitas dan kolom pembatasannya."
+   }
+  ]
+ },
+ "videos": {
+  "tiktok:7718712109382601991": {
+   "pace": 2.47,
+   "hook": "Ada masjid di Indonesia yang safnya bisa maju sendiri.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Safnya bisa maju sendiri"
+    },
+    {
+     "t": 7,
+     "label": "Tujuan",
+     "text": "Udin pengen tarawih di saf paling depan"
+    },
+    {
+     "t": 18,
+     "label": "Hitungan",
+     "text": "Malam 7, 15, 25: Udin makin dekat ke imam"
+    },
+    {
+     "t": 36,
+     "label": "Pertanyaan balik",
+     "text": "Padahal Udin datang di jam yang sama"
+    },
+    {
+     "t": 41,
+     "label": "Jawaban",
+     "text": "Jamaahnya pindah ke bukber, mal, dan mudik"
+    },
+    {
+     "t": 60,
+     "label": "Balik ke awal",
+     "text": "Lebaran penuh lagi, Udin balik ke teras"
+    }
+   ],
+   "why": [
+    "Kalimat pertama terdengar mustahil, tapi semua orang yang pernah tarawih tahu kejadiannya. Orang bertahan buat dengar penjelasannya.",
+    "Kemajuannya terlihat: tiap lompatan malam, saf makin kosong dan Udin makin depan. Penonton bisa mengikuti tanpa mendengar.",
+    "Jawabannya datang di detik 40, setelah pertanyaannya diulang di detik 36. Rasa penasarannya diperpanjang, bukan dihabiskan di awal."
+   ],
+   "risk": [
+    40,
+    49,
+    "Bagian penjelasan. Selamat karena tiap kalimat ganti lokasi."
+   ],
+   "fix": "Pakai lagi kerangkanya untuk kebiasaan lain yang kelihatan mustahil. Contoh: jalan kampung yang tiba-tiba menyempit tiap Lebaran."
+  },
+  "tiktok:7716529069453593857": {
+   "pace": 2.53,
+   "hook": "Setiap Ramadan, pemenang perebutan makanan buka puasa justru orang yang nggak puasa.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Pemenangnya justru yang nggak puasa"
+    },
+    {
+     "t": 11,
+     "label": "Gagal 1",
+     "text": "Setengah 6, kolaknya habis"
+    },
+    {
+     "t": 21,
+     "label": "Lawan muncul",
+     "text": "Pemborongnya Kevin, tetangga sendiri"
+    },
+    {
+     "t": 36,
+     "label": "Puncak",
+     "text": "Datang jam 3, Kevin bayar kolak terakhir"
+    },
+    {
+     "t": 48,
+     "label": "Penjelasan",
+     "text": "Gula darah turun, kayak HP baterai 2%"
+    },
+    {
+     "t": 62,
+     "label": "Pembalikan hangat",
+     "text": "Kevin ngetuk pintu bawa dua kantong kolak"
+    }
+   ],
+   "why": [
+    "Ada lawan yang jelas. Bayu selalu kalah cepat dari Kevin, jadi tiap hari baru terasa seperti ronde baru.",
+    "Penutupnya membalik lawan jadi teman: Kevin ternyata nungguin buat buka bareng. Ini kemungkinan besar alasan share-nya paling tinggi, 2% dari views.",
+    "Temanya toleransi, tapi disampaikan lewat candaan yang sudah dikenal di internet."
+   ],
+   "risk": [
+    46,
+    57,
+    "Penjelasan gula darah menghentikan cerita sekitar 11 detik."
+   ],
+   "fix": "Jadikan seri Bayu vs Kevin. Penonton sudah kenal rivalnya, jadi episode berikutnya bisa langsung mulai dari konflik."
+  },
+  "tiktok:7717267114343566599": {
+   "pace": 2.44,
+   "hook": "Yang bertugas membangunkan satu kampung jam 3 pagi justru anak yang paling susah dibangunin.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Tukang bangunin sahur paling susah bangun"
+    },
+    {
+     "t": 11,
+     "label": "Alat 1",
+     "text": "Kentongan bambu, separuh gang bangun"
+    },
+    {
+     "t": 24,
+     "label": "Bos terakhir",
+     "text": "Haji Mansur, tidur pulas waktu gempa"
+    },
+    {
+     "t": 34,
+     "label": "Puncak",
+     "text": "Bedug dipukul sekali, satu kampung kacau"
+    },
+    {
+     "t": 45,
+     "label": "Penjelasan",
+     "text": "Kentongan cepat dulu artinya kebakaran"
+    },
+    {
+     "t": 68,
+     "label": "Pembalikan",
+     "text": "Sekampung di pintu Udin, dia masih tidur"
+    }
+   ],
+   "why": [
+    "Tantangannya naik bertahap seperti game: kentongan, panci, galon, bedug, lalu bos terakhirnya Haji Mansur.",
+    "Puncaknya di detik 34, tepat di tengah, dan paling ramai secara visual.",
+    "Kalimat terakhir menjawab kalimat pertama. Penutup begini enak ditonton ulang."
+   ],
+   "risk": [
+    45,
+    61,
+    "Penjelasan 16 detik setelah adegan paling seru. Ini turunan paling tajam di naskahnya."
+   ],
+   "fix": "Potong penjelasan jadi 8 detik, lalu selipkan satu reaksi lucu Haji Mansur di tengahnya."
+  },
+  "tiktok:7722442762917776658": {
+   "pace": 2.27,
+   "hook": "Emak gue janji: Cup, kalau kamu masuk 10 besar, emak beliin sepeda.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Taruhan",
+     "text": "Masuk 10 besar dapat sepeda"
+    },
+    {
+     "t": 18,
+     "label": "Tegang",
+     "text": "Nebak nasib dari muka emak di jendela"
+    },
+    {
+     "t": 46,
+     "label": "Jatuh",
+     "text": "Ranking 11, bedanya satu doang"
+    },
+    {
+     "t": 70,
+     "label": "Nego",
+     "text": "11 itu kan satu dobel satu, Mak"
+    },
+    {
+     "t": 90,
+     "label": "Ironi",
+     "text": "Siti ranking satu, nggak dibeliin apa-apa"
+    },
+    {
+     "t": 109,
+     "label": "Penutup",
+     "text": "Dapat helm dulu, sepedanya semester depan"
+    }
+   ],
+   "why": [
+    "Taruhannya selesai dijelaskan dalam 5 detik, jadi penonton langsung punya alasan menunggu hasilnya.",
+    "Isinya dialog, bukan narator menjelaskan. Kalimat seperti senyum ditahan dan nego ranking gampang dikutip di komentar.",
+    "Upload-nya pas musim bagi rapot. Tema yang sedang dialami orang mengalahkan durasi yang panjang."
+   ],
+   "risk": [
+    83,
+    102,
+    "Setelah hasilnya keluar di detik 49, taruhannya sudah selesai. Bagian Otong dan Siti rawan ditinggal."
+   ],
+   "fix": "Tunda pengumuman ranking ke sekitar detik 65, supaya pertanyaan utamanya hidup lebih lama."
+  },
+  "tiktok:7717994082630503687": {
+   "pace": 2.77,
+   "hook": "Tanda tangan paling diburu anak SD bukan punya artis, tapi punya imam masjid.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Tanda tangan paling diburu anak SD"
+    },
+    {
+     "t": 13,
+     "label": "Hitungan",
+     "text": "Malam pertama tiga anak, tanda tangan meliuk"
+    },
+    {
+     "t": 26,
+     "label": "Puncak",
+     "text": "Bimo bawa 30 buku titipan"
+    },
+    {
+     "t": 36,
+     "label": "Akibat",
+     "text": "Tanda tangannya tinggal satu titik"
+    },
+    {
+     "t": 45,
+     "label": "Penjelasan",
+     "text": "5 menit buat 100 buku, 3 detik per buku"
+    },
+    {
+     "t": 60,
+     "label": "Penutup hangat",
+     "text": "Buku pak ustadz dulu juga cuma titik"
+    }
+   ],
+   "why": [
+    "Leluconnya visual: tanda tangan mengecil dari meliuk, inisial, garis, sampai titik.",
+    "Narasinya paling cepat di akun, 2,8 kata per detik, dan hampir tiap kalimat membawa hal baru.",
+    "Penutupnya hangat dan nostalgia, cocok buat orang yang pernah punya buku Ramadan."
+   ],
+   "risk": [
+    43,
+    54,
+    "Hitungan menit per buku disampaikan lewat angka, bukan adegan."
+   ],
+   "fix": "Judulnya bisa lebih bikin penasaran, misalnya: kenapa tanda tangan pak ustadz cuma titik?"
+  },
+  "tiktok:7722806645826325778": {
+   "pace": 1.94,
+   "hook": "Di kampung gua ada satu ilmu yang wajib dikuasain semua anak: pura-pura tidur.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Janji",
+     "text": "Ilmu wajib anak kampung"
+    },
+    {
+     "t": 12,
+     "label": "Masalah",
+     "text": "Cup, beliin terasi!"
+    },
+    {
+     "t": 26,
+     "label": "Jebakan 1",
+     "text": "Kalau tidur beneran, kakinya gerak"
+    },
+    {
+     "t": 40,
+     "label": "Jebakan 2",
+     "text": "Teman datang, mau diajak ke pantai"
+    },
+    {
+     "t": 65,
+     "label": "Ketahuan",
+     "text": "Nggak ada pick up, brum brum-nya potong"
+    },
+    {
+     "t": 92,
+     "label": "Pembalikan",
+     "text": "Emak gantian pura-pura tidur"
+    }
+   ],
+   "why": [
+    "Emak selalu selangkah lebih pintar. Tiap jebakan lebih kejam dari sebelumnya.",
+    "Penutupnya memutar trik kaki gerak ke emak sendiri. Share-nya 1%, tertinggi kedua di TikTok.",
+    "Di Instagram video ini malah lebih kuat, 28,6 ribu views."
+   ],
+   "risk": [
+    63,
+    78,
+    "Setelah jebakan terbongkar, cerita turun dulu sebelum sampai ke Bayu dan penutupnya."
+   ],
+   "fix": "Tempo narasinya paling pelan di akun, 1,9 kata per detik. Rapatkan jeda antar dialog, target 80 sampai 85 detik."
+  },
+  "tiktok:7719108278097038610": {
+   "pace": 2.04,
+   "hook": "Ini Udin. Tiap sore Ramadan dia nemenin bapak beli kolak di ujung gang.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Perkenalan",
+     "text": "Ini Udin"
+    },
+    {
+     "t": 5,
+     "label": "Masalah",
+     "text": "Pergi 5 menit, pulang satu jam"
+    },
+    {
+     "t": 10,
+     "label": "Percobaan",
+     "text": "Berangkat jam 5, 4, 3, sampai jam 2"
+    },
+    {
+     "t": 32,
+     "label": "Penjelasan",
+     "text": "Satu kota nunggu satu suara"
+    },
+    {
+     "t": 50,
+     "label": "Solusi",
+     "text": "Trotoar kosong, tapi bapak gengsi"
+    },
+    {
+     "t": 63,
+     "label": "Penutup",
+     "text": "Bapak buka puasa di lampu merah"
+    }
+   ],
+   "why": [
+    "Masalahnya kuat, tapi baru disebut di detik 5. Lima detik pertama dipakai buat perkenalan.",
+    "Like rate-nya 7,9%, tertinggi kedua. Yang nonton suka, tapi sedikit yang bertahan cukup lama untuk disebar algoritma. Ini dugaan, perlu dicek dengan data retention."
+   ],
+   "risk": [
+    29,
+    50,
+    "Penjelasan 21 detik, hampir sepertiga video."
+   ],
+   "fix": "Buka dengan: beli kolak 5 menit, pulangnya satu jam. Perkenalan Udin cukup sambil jalan."
+  },
+  "tiktok:7717642241136758034": {
+   "pace": 1.95,
+   "hook": "Di Indonesia ada orang yang puasa sebulan penuh, terus pas Lebaran celananya malah nggak muat.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Puasa sebulan, celana malah nggak muat"
+    },
+    {
+     "t": 9,
+     "label": "Taruhan",
+     "text": "Beli celana baru di hari pertama"
+    },
+    {
+     "t": 19,
+     "label": "Hitungan",
+     "text": "Porsi buka naik tiap minggu"
+    },
+    {
+     "t": 42,
+     "label": "Puncak",
+     "text": "Kancing nggak ketemu lubangnya"
+    },
+    {
+     "t": 61,
+     "label": "Penjelasan",
+     "text": "Makannya cuma pindah jam"
+    },
+    {
+     "t": 88,
+     "label": "Penutup",
+     "text": "Satu gang ternyata pakai sarung semua"
+    }
+   ],
+   "why": [
+    "Kalimat pembukanya bagus, tapi gambarnya kalender dan kancing. Orangnya baru muncul di detik 7.",
+    "Penonton sudah tahu hasilnya dari kalimat pertama, jadi 40 detik berikutnya kurang bikin penasaran.",
+    "Ada 13 jeda hening di audionya, terbanyak di antara semua video."
+   ],
+   "risk": [
+    57,
+    78,
+    "Penjelasan 20 detik setelah puncak, dengan tempo pelan."
+   ],
+   "fix": "Buka dengan suami istri tahan napas bareng di depan cermin, lalu mundur ke hari pertama."
+  },
+  "tiktok:7721631044734160135": {
+   "pace": 2.0,
+   "hook": "Rian ke pasar Ramadan niatnya cuma beli es teh doang.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Situasi aneh",
+     "text": "Kresek kok digigit?"
+    },
+    {
+     "t": 8,
+     "label": "Mundur",
+     "text": "15 menit sebelumnya"
+    },
+    {
+     "t": 17,
+     "label": "Godaan",
+     "text": "Kolak, martabak, seblak manggil-manggil"
+    },
+    {
+     "t": 33,
+     "label": "Azan",
+     "text": "Es teh seteguk, langsung kenyang"
+    },
+    {
+     "t": 43,
+     "label": "Cermin",
+     "text": "Teman kos juga beli 11 bungkus"
+    },
+    {
+     "t": 57,
+     "label": "Penutup",
+     "text": "Besoknya 8 ojol di depan kos"
+    }
+   ],
+   "why": [
+    "Visual kresek digigit unik, tapi kalimatnya nggak menjanjikan apa-apa selain orang jajan.",
+    "Nggak ada yang dipertaruhkan. Kalau Rian gagal, nggak ada akibatnya.",
+    "Like rate 5,6% cukup sehat. Ceritanya disukai, pembukanya yang kurang menarik."
+   ],
+   "risk": [
+    15,
+    30,
+    "Daftar jajanan tanpa halangan atau perubahan."
+   ],
+   "fix": "Kasih batas: uang Rian tinggal 20 ribu buat tiga hari. Setiap bungkus jadi terasa mahal."
+  },
+  "tiktok:7716895210164374802": {
+   "pace": 2.13,
+   "hook": "Satu keluarga bisa buka puasa 4 kali dalam satu video call.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Buka puasa 4 kali dalam satu video call"
+    },
+    {
+     "t": 8,
+     "label": "Zona 1",
+     "text": "Opa di Jayapura sudah buka"
+    },
+    {
+     "t": 17,
+     "label": "Zona 3",
+     "text": "Om Dimas di Jakarta gigit gorengan"
+    },
+    {
+     "t": 28,
+     "label": "Puncak",
+     "text": "Raka baru buka, opa sudah tidur"
+    },
+    {
+     "t": 41,
+     "label": "Penjelasan",
+     "text": "Magrib menyapu dari timur ke barat"
+    },
+    {
+     "t": 62,
+     "label": "Penutup",
+     "text": "Waktu sahur, gantian Raka sendirian"
+    }
+   ],
+   "why": [
+    "Faktanya menarik, tapi cuma ditonton lewat layar HP. Karakternya nggak pernah satu ruangan.",
+    "Puncaknya di detik 28 cukup pelan, lalu sisa videonya pelajaran geografi."
+   ],
+   "risk": [
+    39,
+    61,
+    "Penjelasan zona waktu 22 detik, bagian penjelasan terpanjang di akun."
+   ],
+   "fix": "Fokus ke satu emosi: Raka selalu buka sendirian. Fakta zona waktu cukup satu kalimat."
+  },
+  "tiktok:7722103999524064519": {
+   "pace": 2.08,
+   "hook": "Jam 1 pagi di lab komputer sekolah ada pocong lagi nyendok nasi.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Pocong nyendok nasi di lab"
+    },
+    {
+     "t": 14,
+     "label": "Mundur",
+     "text": "Dua malam sebelumnya"
+    },
+    {
+     "t": 40,
+     "label": "Rahasia",
+     "text": "Isi tasnya magic com"
+    },
+    {
+     "t": 76,
+     "label": "Balasan",
+     "text": "Kurang asin"
+    },
+    {
+     "t": 114,
+     "label": "Terbongkar",
+     "text": "Pocongnya berkumis: Pak Darto"
+    },
+    {
+     "t": 154,
+     "label": "Penutup",
+     "text": "Tertanda, pocong"
+    }
+   ],
+   "why": [
+    "Naskahnya paling kaya: misteri, petunjuk, pelaku, dan penutup. Pembukanya juga kuat.",
+    "Durasinya 168 detik, sekitar dua setengah kali video yang meledak. Pelakunya baru ketahuan di detik 114.",
+    "Share-nya 0,5%, tertinggi ketiga. Yang nonton sampai habis tetap mau membagikan."
+   ],
+   "risk": [
+    14,
+    47,
+    "Setelah pembuka yang seram, ada 33 detik persiapan sebelum ceritanya jalan lagi."
+   ],
+   "fix": "Pecah jadi dua bagian. Bagian satu berhenti di tulisan kurang asin, bagian dua membongkar pocongnya."
+  },
+  "tiktok:7718366396975123720": {
+   "pace": 2.57,
+   "hook": "Kaleng biskuit paling terkenal hampir nggak pernah berisi biskuit.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Kaleng yang nggak pernah berisi biskuit"
+    },
+    {
+     "t": 6,
+     "label": "Misi",
+     "text": "Dika cari biskuit asli"
+    },
+    {
+     "t": 11,
+     "label": "Gagal terus",
+     "text": "Rengginang, peyek, benang jahit"
+    },
+    {
+     "t": 24,
+     "label": "Ketemu",
+     "text": "Kaleng ke-10 masih bersegel"
+    },
+    {
+     "t": 37,
+     "label": "Pelaku",
+     "text": "Ibunya sendiri yang mindahin"
+    },
+    {
+     "t": 57,
+     "label": "Penutup",
+     "text": "Tahun depan Dika yang ngisi"
+    }
+   ],
+   "why": [
+    "Struktur dan temponya sama dengan video yang meledak, tapi hasilnya jauh. Bukti bahwa rumus saja nggak cukup.",
+    "Leluconnya sudah sangat umum. Orang tahu jawabannya sejak kalimat pertama, jadi teka-tekinya nggak bekerja.",
+    "Hampir semua adegan cuma Dika dan satu tuan rumah di ruang tamu."
+   ],
+   "risk": [
+    45,
+    56,
+    "Alasan kaleng dipakai ulang sudah bisa ditebak."
+   ],
+   "fix": "Cari sudut yang belum pernah dibahas, misalnya kaleng yang sama keliling satu kampung selama 10 tahun."
+  },
+  "tiktok:7719475318859255048": {
+   "pace": null,
+   "hook": "Mas Rian, anak kos, uangnya tinggal beberapa ribu buat seminggu.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Perkenalan",
+     "text": "Rian, anak kos"
+    },
+    {
+     "t": 5,
+     "label": "Masalah",
+     "text": "Uang tinggal sedikit buat seminggu"
+    },
+    {
+     "t": 12,
+     "label": "Keliling",
+     "text": "Masjid pertama cuma dapat kurma"
+    },
+    {
+     "t": 20,
+     "label": "Harta karun",
+     "text": "Masjid Raya: nasi kotak ayam"
+    },
+    {
+     "t": 32,
+     "label": "Rusak",
+     "text": "Grup kos ikut datang, semua lapar"
+    },
+    {
+     "t": 50,
+     "label": "Penutup",
+     "text": "Musala kecil, liwetnya buat berdua"
+    }
+   ],
+   "why": [
+    "Dua frame pertama cuma orang berdiri di kamar kos. Uang yang tinggal sedikit baru disebut sekitar detik 5.",
+    "Video yang sama dapat 30,5 ribu di Instagram dengan judul Pemburu takjil. Ceritanya kuat, kemungkinan judul atau waktu tayangnya yang kurang."
+   ],
+   "risk": null,
+   "fix": "Upload ulang ke TikTok dengan judul Pemburu takjil, dan buka langsung dari daftar masjid dengan menu AYAM."
+  },
+  "tiktok:7719854637116837138": {
+   "pace": null,
+   "hook": "Barang yang paling sering hilang di masjid bukan dompet, tapi sandal.",
+   "beats": [
+    {
+     "t": 0,
+     "label": "Teka-teki",
+     "text": "Yang sering hilang bukan dompet"
+    },
+    {
+     "t": 8,
+     "label": "Perkenalan",
+     "text": "Udin punya sandal baru nomor 38"
+    },
+    {
+     "t": 17,
+     "label": "Hilang",
+     "text": "Pulang pakai sandal yang salah"
+    },
+    {
+     "t": 28,
+     "label": "Siasat",
+     "text": "Kiri dan kanan ditaruh terpisah"
+    },
+    {
+     "t": 44,
+     "label": "Terungkap",
+     "text": "Sandal satu kampung modelnya sama"
+    },
+    {
+     "t": 66,
+     "label": "Penutup",
+     "text": "Udin ikut ambil sandal orang"
+    }
+   ],
+   "why": [
+    "Temanya sangat dikenal dan like rate-nya 6,9%, tapi 493 views terlalu sedikit untuk menilai ceritanya.",
+    "Udin sendirian hampir sepanjang video. Kerumunan dengan sandal kembar baru muncul setelah detik 40, padahal itu gambar terbaiknya."
+   ],
+   "risk": null,
+   "fix": "Mulai dari gambar terbaiknya: puluhan sandal biru yang sama persis dan satu kampung bingung."
+  }
+ }
+}

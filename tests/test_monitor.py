@@ -36,6 +36,11 @@ class Merge(unittest.TestCase):
         self.assertEqual((r["2"]["views"], r["1"]["seen"], "seen" in r["2"]), (50, NOW, False))
         self.assertEqual(len(C.merge({**ACC, "hide": ["2"]}, got, None, copy.deepcopy(self.old), NOW)["videos"]), 1)
 
+    def test_youtube_cache_jitter_ignored(self):
+        run = lambda n: C.merge({"platform": "youtube", "handle": "x"}, {"followers": 1, "complete": False, "source": "s", "videos": [{"id": "1", "title": "a", "published": 5, "views": n}]},
+                                None, {"videos": [{"id": "1", "views": 1283}]}, NOW)["videos"][0]["views"]
+        self.assertEqual([run(1277), run(1300), run(900)], [1283, 1300, 900])
+
     def test_paused_keeps_numbers(self):
         r = C.merge({**ACC, "paused": True}, None, None, copy.deepcopy(self.old), NOW)
         self.assertEqual((r["status"], r["followers"], r["updated"], len(r["videos"])), ("paused", 9, 1, 2))

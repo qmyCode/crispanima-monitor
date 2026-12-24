@@ -60,6 +60,11 @@ def duration_bucket(v):
     return None if not d else "≤ 70 detik" if d <= 70 else "71–90 detik" if d <= 90 else "> 90 detik"
 
 
+def pace_bucket(v):
+    p = v.get("pace")
+    return None if not p else "2,2 kata/detik ke atas" if p >= 2.2 else "Lebih pelan"
+
+
 def hour_bucket(v):
     if not v["published"]:
         return None
@@ -89,7 +94,7 @@ def analyze(accounts, hist, notes, now):
             v["multiple"] = round(v["views"] / med, 1) if med and len(vs) >= 5 else None
             v["views_24h"] = views_24h(hist["videos"].get(v["key"], []), now)
             t = tags.get(v["key"], {})
-            v["hook"], v["note"] = t.get("hook"), t.get("note")
+            v["hook"], v["note"], v["pace"] = t.get("hook"), t.get("note"), t.get("pace")
             lab = []
             if (v["multiple"] or 0) >= 3:
                 lab.append("High views")
@@ -107,6 +112,7 @@ def analyze(accounts, hist, notes, now):
         if len(vs) >= 5:
             patterns[a["key"]] = [p for p in (
                 pattern(vs, "Pembukaan video", lambda v: v.get("hook")),
+                pattern(vs, "Kecepatan narasi", pace_bucket),
                 pattern(vs, "Durasi", duration_bucket),
                 pattern(vs, "Jam upload", hour_bucket)) if p]
     withret = [v for v in videos if (v.get("retention") or {}).get("avg_percent")]
