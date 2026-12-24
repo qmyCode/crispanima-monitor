@@ -1,5 +1,5 @@
 {
- "generated": 1798133762,
+ "generated": 1798133880,
  "accounts": [
   {
    "key": "youtube:crispanimaa",
@@ -31,7 +31,7 @@
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "G3I2553GEu8",
@@ -49,7 +49,7 @@
      "like_rate": null,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 31.4,
+     "age_h": 31.5,
      "multiple": null,
      "views_24h": null,
      "hook": null,
@@ -57,7 +57,7 @@
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "qBK_8Kv8KRQ",
@@ -83,7 +83,7 @@
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "XXMzRdHJZ2E",
@@ -107,10 +107,10 @@
      "hook": null,
      "note": null,
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     }
    ],
-   "updated": 1798133762,
+   "updated": 1798133880,
    "status": "ok",
    "message": null,
    "source": "RSS publik"
@@ -164,7 +164,7 @@
      "like_rate": 1.39,
      "share_rate": 0.08,
      "save_rate": 0.2,
-     "age_h": 31.2,
+     "age_h": 31.3,
      "multiple": 7.4,
      "views_24h": null,
      "hook": "Ramai / konflik antar karakter",
@@ -173,7 +173,7 @@
       "High views",
       "Masih baru"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7722103999524064519",
@@ -191,7 +191,7 @@
      "like_rate": 0.8,
      "share_rate": 0.52,
      "save_rate": 0.32,
-     "age_h": 53.1,
+     "age_h": 53.2,
      "multiple": 0.4,
      "views_24h": null,
      "hook": "Satu karakter sendirian",
@@ -199,7 +199,7 @@
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7721631044734160135",
@@ -217,13 +217,13 @@
      "like_rate": 5.58,
      "share_rate": 0.35,
      "save_rate": 0.38,
-     "age_h": 83.7,
+     "age_h": 83.8,
      "multiple": 0.6,
      "views_24h": null,
      "hook": "Satu karakter sendirian",
      "note": "Visual kresek digigit unik, tapi tidak ada lawan main atau konflik.",
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7719854637116837138",
@@ -241,7 +241,7 @@
      "like_rate": 6.9,
      "share_rate": 0.41,
      "save_rate": 1.01,
-     "age_h": 198.6,
+     "age_h": 198.7,
      "multiple": 0.1,
      "views_24h": null,
      "hook": "Satu karakter sendirian",
@@ -249,7 +249,7 @@
      "labels": [
       "Banyak disukai"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7719475318859255048",
@@ -267,13 +267,13 @@
      "like_rate": 4.13,
      "share_rate": 0.2,
      "save_rate": 0.39,
-     "age_h": 223.1,
+     "age_h": 223.2,
      "multiple": 0.1,
      "views_24h": null,
      "hook": "Satu karakter sendirian",
      "note": "Dibuka perkenalan tokoh, bukan masalahnya.",
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7719108278097038610",
@@ -299,7 +299,7 @@
      "labels": [
       "Banyak disukai"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7718712109382601991",
@@ -325,7 +325,7 @@
      "labels": [
       "High views"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7718366396975123720",
@@ -349,7 +349,7 @@
      "hook": "Satu karakter sendirian",
      "note": "Leluconnya (kaleng isi rengginang) sudah umum, karakternya sendirian.",
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7717994082630503687",
@@ -375,7 +375,7 @@
      "labels": [
       "High views"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7717642241136758034",
@@ -399,7 +399,7 @@
      "hook": "Objek / layar",
      "note": "Dibuka kalender dan kancing celana, tokohnya baru muncul di detik 7.",
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7717267114343566599",
@@ -443,13 +443,13 @@
      "like_rate": 2.58,
      "share_rate": 0.06,
      "save_rate": 0.26,
-     "age_h": 390.0,
+     "age_h": 390.1,
      "multiple": 0.6,
      "views_24h": null,
      "hook": "Objek / layar",
      "note": "Dibuka layar video call dan peta. Lebih mirip info daripada cerita.",
      "labels": [],
-     "seen": 1798133762
+     "seen": 1798133880
     },
     {
      "id": "7716529069453593857",
@@ -477,10 +477,10 @@
       "Banyak disukai",
       "Banyak dibagikan"
      ],
-     "seen": 1798133762
+     "seen": 1798133880
     }
    ],
-   "updated": 1798133762,
+   "updated": 1798133880,
    "status": "ok",
    "message": null,
    "source": "Profil publik"
