@@ -1,4 +1,5 @@
-import copy, sys, unittest
+import copy, os, sys, unittest
+from unittest import mock
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 import analyze as A, collect as C, instagram_public as I
@@ -82,9 +83,15 @@ class Instagram(unittest.TestCase):
 
     def test_hourly_limit(self):
         acc = {"platform": "instagram", "handle": "x", "token_env": "TIDAK_ADA", "last": {"updated": NOW - 600}}
-        self.assertTrue(C.recently_read(acc, NOW)); self.assertFalse(C.recently_read(acc, NOW + 3600))
-        self.assertFalse(C.recently_read({**acc, "last": {}}, NOW))
-        self.assertFalse(C.recently_read({**acc, "platform": "tiktok"}, NOW))
+        with mock.patch.dict(os.environ, clear=True):
+            self.assertTrue(C.recently_read(acc, NOW)); self.assertFalse(C.recently_read(acc, NOW + 3600))
+            self.assertFalse(C.recently_read({**acc, "last": {}}, NOW)); self.assertFalse(C.recently_read({**acc, "platform": "tiktok"}, NOW))
+
+    def test_github_server_leaves_instagram_to_owner_pc(self):
+        acc = {"platform": "instagram", "handle": "x", "token_env": "TOK", "last": {"updated": NOW - 7200}}
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}, clear=True):
+            self.assertTrue(C.recently_read(acc, NOW)); self.assertFalse(C.recently_read(acc, NOW + 30 * 3600))
+            os.environ["TOK"] = "x"; self.assertFalse(C.recently_read(acc, NOW))
 
     def test_same_upload_time_different_title(self):
         a = vid(1, 10, title="buka puasa gratiss"); b = {**a, "key": "instagram:z", "title": "Pemburu takjil", "duration": None, "published": a["published"] + 120}
