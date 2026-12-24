@@ -83,6 +83,7 @@ class Instagram(unittest.TestCase):
     def test_hourly_limit(self):
         acc = {"platform": "instagram", "handle": "x", "token_env": "TIDAK_ADA", "last": {"updated": NOW - 600}}
         self.assertTrue(C.recently_read(acc, NOW)); self.assertFalse(C.recently_read(acc, NOW + 3600))
+        self.assertFalse(C.recently_read({**acc, "last": {}}, NOW))
         self.assertFalse(C.recently_read({**acc, "platform": "tiktok"}, NOW))
 
     def test_same_upload_time_different_title(self):

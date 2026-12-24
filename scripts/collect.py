@@ -201,6 +201,8 @@ def instagram_public(acc):
     except Exception as e:
         print("  instagram:", str(e).split("\n")[0][:200])
         raise SourceError(f"SETUP: Chrome gagal membuka Instagram ({type(e).__name__})") from None
+    if not vids and os.environ.get("GITHUB_ACTIONS"):
+        raise SourceError("SETUP: Instagram hanya bisa dibaca dari komputer pemilik, dan komputernya belum mengirim data baru")
     if not vids:
         raise SourceError("SETUP: Instagram meminta login atau memblokir server ini")
     return {"followers": followers, "videos": vids, "complete": False, "source": "Profil publik, maksimal sekali per jam"}
@@ -340,8 +342,10 @@ def dump_lines(obj):
 
 
 def recently_read(acc, now):
-    """Instagram jalur publik cukup dibaca sekali per jam."""
-    return acc["platform"] == "instagram" and os.environ.get("FORCE_INSTAGRAM") != "true" and not os.environ.get(acc.get("token_env") or "IG_TOKEN") and now - (acc.get("last", {}).get("updated") or 0) < 3300
+    """Instagram jalur publik cukup dibaca sekali per jam, dan hanya dari komputer sendiri (server GitHub diblokir)."""
+    if acc["platform"] == "instagram" and os.environ.get("GITHUB_ACTIONS") and acc.get("last") and now - acc["last"]["updated"] < 26 * 3600:
+        return not os.environ.get(acc.get("token_env") or "IG_TOKEN")
+    return acc["platform"] == "instagram" and not os.environ.get(acc.get("token_env") or "IG_TOKEN") and now - (acc.get("last", {}).get("updated") or 0) < 3300
 
 
 def run_one(acc):

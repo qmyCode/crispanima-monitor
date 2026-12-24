@@ -26,7 +26,7 @@ Video yang sudah lu hapus di platform tetap tampil dengan angka terakhirnya, kar
 
 ## Instagram
 
-Tanpa token, collector membuka profil publik lewat Chrome tanpa login, maksimal sekali per jam. Views, likes, dan komentar ikut terbaca. Instagram bisa memblokir cara ini kapan saja dan membatasi pengambilan data otomatis dalam ketentuannya; kalau gagal, angka terakhir tetap tampil dengan tanda.
+Server GitHub diblokir Instagram, jadi datanya diambil dari komputer sendiri: klik dua kali `update-dari-komputer.cmd`. Skrip itu membuka profil publik lewat Chrome tanpa login, maksimal sekali per jam, lalu meng-upload hasilnya. Views, likes, dan komentar ikut terbaca. Instagram bisa memblokir cara ini kapan saja dan membatasi pengambilan data otomatis dalam ketentuannya; kalau gagal, angka terakhir tetap tampil dengan tanda.
 
 ## Opsional: token resmi Instagram
 
