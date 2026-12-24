@@ -51,7 +51,7 @@ const tipOn = text => ({ onpointermove: e => showTip(text, e.clientX, e.clientY)
 function deltaOf(accs, col) {
   let total = 0;
   for (const a of accs) {
-    if (a.status === "setup") continue;
+    if (a.status === "setup" || a.status === "paused") continue;
     const rows = state.hist?.accounts[a.key] || [], cut = state.data.generated - 86400;
     const old = rows.filter(r => r[0] <= cut).at(-1), last = rows.at(-1);
     if (!old || old[col] == null || last[col] == null) return null;
@@ -72,8 +72,8 @@ function kpis(accs) {
 }
 function notices(accs) {
   return accs.filter(a => a.status !== "ok").map(a => h("p", { class: "notice" },
-    h("strong", null, a.status === "setup" ? `${NAMES[a.platform]} @${a.handle} belum terbaca` : `Data ${NAMES[a.platform]} @${a.handle} belum terbarui`),
-    a.status === "setup" ? `${a.message}. Akan dicoba lagi otomatis.`
+    h("strong", null, a.status === "paused" ? `${NAMES[a.platform]} @${a.handle} sedang dijeda` : a.status === "setup" ? `${NAMES[a.platform]} @${a.handle} belum terbaca` : `Data ${NAMES[a.platform]} @${a.handle} belum terbarui`),
+    a.status === "paused" ? (a.updated ? `Angkanya berhenti di data ${dtf.format(a.updated * 1000)} WIB dan tetap ikut dihitung di gabungan.` : "Belum ada data.") : a.status === "setup" ? `${a.message}. Akan dicoba lagi otomatis.`
       : `Angka di bawah masih data ${a.updated ? ago(a.updated) : "lama"}. Penyebab: ${a.message}.`));
 }
 function legend(platforms) {

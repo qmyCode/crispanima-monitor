@@ -244,6 +244,8 @@ def merge(acc, got, error, old, now):
     key = f"{acc['platform']}:{acc['handle'].lower()}"
     base = {"key": key, "platform": acc["platform"], "handle": acc["handle"]}
     old = old or {}
+    if acc.get("paused"):
+        return {**old, **base, "followers": old.get("followers"), "videos": old.get("videos", []), "updated": old.get("updated"), "status": "paused", "message": None}
     if error:
         setup = error.startswith("SETUP: ")
         return {**old, **base, "followers": old.get("followers"), "videos": old.get("videos", []), "updated": old.get("updated"),
@@ -368,8 +370,8 @@ def main():
         c["known_videos"], c["last"] = {v["id"]: v for v in old.get("videos", [])}, old if old.get("status") == "ok" else {}
         c["known"] = [v["id"] for v in previous.get(f"{c['platform']}:{c['handle'].lower()}", {}).get("videos", []) if v["id"] not in c.get("hide", [])]
     with ThreadPoolExecutor(4) as ex:
-        results = list(ex.map(lambda c: (None, None) if recently_read(c, now) else run_one(c), configs))
-        accounts = [merge(c, got, err, previous.get(f"{c['platform']}:{c['handle'].lower()}"), now) if got or err else c["last"]
+        results = list(ex.map(lambda c: (None, None) if c.get("paused") or recently_read(c, now) else run_one(c), configs))
+        accounts = [merge(c, got, err, previous.get(f"{c['platform']}:{c['handle'].lower()}"), now) if got or err or c.get("paused") else c["last"]
                     for c, (got, err) in zip(configs, results)]
         videos = [v for a in accounts for v in a["videos"]]
         list(ex.map(save_thumb, videos))
@@ -404,7 +406,7 @@ def main():
     (OUT / "history.json").write_text(dump_lines(hist), "utf8")
     for a in accounts:
         print(f"{a['key']}: {a['status']} followers={a['followers']} video={len(a['videos'])} {a['message'] or ''}")
-    if all(a["status"] != "ok" for a in accounts):
+    if all(a["status"] not in ("ok", "paused") for a in accounts):
         sys.exit("Semua sumber gagal")
 
 
