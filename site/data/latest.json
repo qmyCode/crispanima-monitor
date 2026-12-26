@@ -1,5 +1,5 @@
 {
- "generated": 1798250125,
+ "generated": 1798274089,
  "accounts": [
   {
    "key": "youtube:crispanimaa",
@@ -8,13 +8,40 @@
    "followers": 58,
    "videos": [
     {
+     "id": "TpXmUpLsJ18",
+     "title": "bendahara kelas serem #animasi",
+     "published": 1798271577,
+     "url": "https://www.youtube.com/shorts/TpXmUpLsJ18",
+     "views": 2,
+     "likes": 2,
+     "seen": 1798274089,
+     "comments": null,
+     "shares": null,
+     "saves": null,
+     "duration": null,
+     "key": "youtube:TpXmUpLsJ18",
+     "thumb": "thumbs/youtube_TpXmUpLsJ18.jpg",
+     "like_rate": null,
+     "share_rate": null,
+     "save_rate": null,
+     "age_h": 0.7,
+     "multiple": 0.0,
+     "views_24h": null,
+     "hook": null,
+     "note": null,
+     "pace": null,
+     "labels": [
+      "Masih baru"
+     ]
+    },
+    {
      "id": "BpE_mT7XtyE",
      "title": "hihuuu",
      "published": 1798189666,
      "url": "https://www.youtube.com/shorts/BpE_mT7XtyE",
      "views": 1390,
      "likes": 16,
-     "seen": 1798250125,
+     "seen": 1798274089,
      "comments": null,
      "shares": null,
      "saves": null,
@@ -24,8 +51,8 @@
      "like_rate": 1.15,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 16.8,
-     "multiple": 1.1,
+     "age_h": 23.5,
+     "multiple": 2.1,
      "views_24h": null,
      "hook": null,
      "note": null,
@@ -50,15 +77,15 @@
      "like_rate": 1.01,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 39.9,
-     "multiple": 1.0,
-     "views_24h": 5,
+     "age_h": 46.6,
+     "multiple": 2.0,
+     "views_24h": 3,
      "hook": "Ramai / konflik antar karakter",
      "note": "Anak-anak berjejer pura-pura tidur, emak mengawasi. Situasinya kebaca tanpa suara.",
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 1.94
     },
     {
@@ -77,7 +104,7 @@
      "like_rate": null,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 63.8,
+     "age_h": 70.4,
      "multiple": 0.0,
      "views_24h": 2,
      "hook": "Ramai / konflik antar karakter",
@@ -85,7 +112,7 @@
      "labels": [
       "Masih baru"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.27
     },
     {
@@ -104,13 +131,13 @@
      "like_rate": 0.94,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 85.4,
-     "multiple": 1.0,
+     "age_h": 92.1,
+     "multiple": 2.0,
      "views_24h": 2,
      "hook": "Satu karakter sendirian",
      "note": "Pocong masak nasi itu unik, tapi durasinya 168 detik, paling panjang di akun.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.08
     },
     {
@@ -129,17 +156,17 @@
      "like_rate": null,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 116.1,
+     "age_h": 122.7,
      "multiple": 0.0,
      "views_24h": 1,
      "hook": "Satu karakter sendirian",
      "note": "Visual kresek digigit unik, tapi tidak ada lawan main atau konflik.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.0
     }
    ],
-   "updated": 1798250125,
+   "updated": 1798274089,
    "status": "ok",
    "message": null,
    "source": "RSS publik"
@@ -148,27 +175,54 @@
    "key": "tiktok:crispanima",
    "platform": "tiktok",
    "handle": "crispanima",
-   "followers": 645,
+   "followers": 675,
    "videos": [
+    {
+     "id": "7723516916224019720",
+     "title": "bendahara kelas #fyp #animasi",
+     "published": 1798271424,
+     "url": "https://www.tiktok.com/@crispanima/video/7723516916224019720",
+     "views": 44,
+     "likes": 5,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "duration": 86,
+     "seen": 1798274089,
+     "key": "tiktok:7723516916224019720",
+     "thumb": "thumbs/tiktok_7723516916224019720.jpg",
+     "like_rate": null,
+     "share_rate": null,
+     "save_rate": null,
+     "age_h": 0.7,
+     "multiple": 0.0,
+     "views_24h": null,
+     "hook": null,
+     "note": null,
+     "pace": null,
+     "labels": [
+      "Masih baru"
+     ]
+    },
     {
      "id": "7723164758492417288",
      "title": "hihuuu #animasi #liburan",
      "published": 1798189439,
      "url": "https://www.tiktok.com/@crispanima/video/7723164758492417288",
-     "views": 2637,
+     "views": 2740,
      "likes": 42,
      "comments": 2,
      "shares": 29,
      "saves": 6,
      "duration": 86,
-     "seen": 1798250125,
+     "seen": 1798274089,
      "key": "tiktok:7723164758492417288",
      "thumb": "thumbs/tiktok_7723164758492417288.jpg",
-     "like_rate": 1.59,
-     "share_rate": 1.1,
-     "save_rate": 0.23,
-     "age_h": 16.9,
-     "multiple": 0.5,
+     "like_rate": 1.53,
+     "share_rate": 1.06,
+     "save_rate": 0.22,
+     "age_h": 23.5,
+     "multiple": 0.6,
      "views_24h": null,
      "hook": null,
      "note": null,
@@ -194,12 +248,13 @@
      "like_rate": 1.54,
      "share_rate": 0.95,
      "save_rate": 0.16,
-     "age_h": 40.0,
-     "multiple": 2.7,
+     "age_h": 46.7,
+     "multiple": 3.2,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
      "note": "Anak-anak berjejer pura-pura tidur, emak mengawasi. Situasinya kebaca tanpa suara.",
      "labels": [
+      "High views",
       "Banyak dibagikan",
       "Masih baru"
      ],
@@ -211,27 +266,27 @@
      "title": "pembagian rapot ucup #rapot #liburan",
      "published": 1798021330,
      "url": "https://www.tiktok.com/@crispanima/video/7722442762917776658",
-     "views": 137000,
-     "likes": 5216,
-     "comments": 47,
-     "shares": 307,
-     "saves": 303,
+     "views": 148000,
+     "likes": 5708,
+     "comments": 51,
+     "shares": 317,
+     "saves": 332,
      "duration": 117,
      "key": "tiktok:7722442762917776658",
      "thumb": "thumbs/tiktok_7722442762917776658.jpg",
-     "like_rate": 3.81,
-     "share_rate": 0.22,
+     "like_rate": 3.86,
+     "share_rate": 0.21,
      "save_rate": 0.22,
-     "age_h": 63.6,
-     "multiple": 24.5,
-     "views_24h": 90000,
+     "age_h": 70.2,
+     "multiple": 31.2,
+     "views_24h": 88000,
      "hook": "Ramai / konflik antar karakter",
      "note": "Emak dan Ucup soal janji sepeda kalau masuk ranking. Taruhannya jelas di kalimat pertama.",
      "labels": [
       "High views",
       "Masih baru"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.27
     },
     {
@@ -239,24 +294,24 @@
      "title": "pesantren kilat poconggg #fyp #ramadan #puasa",
      "published": 1797942456,
      "url": "https://www.tiktok.com/@crispanima/video/7722103999524064519",
-     "views": 2746,
-     "likes": 22,
+     "views": 2772,
+     "likes": 24,
      "comments": 0,
      "shares": 13,
      "saves": 8,
      "duration": 168,
      "key": "tiktok:7722103999524064519",
      "thumb": "thumbs/tiktok_7722103999524064519.jpg",
-     "like_rate": 0.8,
+     "like_rate": 0.87,
      "share_rate": 0.47,
      "save_rate": 0.29,
-     "age_h": 85.5,
-     "multiple": 0.5,
-     "views_24h": 229,
+     "age_h": 92.1,
+     "multiple": 0.6,
+     "views_24h": 235,
      "hook": "Satu karakter sendirian",
      "note": "Pocong masak nasi itu unik, tapi durasinya 168 detik, paling panjang di akun.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.08
     },
     {
@@ -264,7 +319,7 @@
      "title": "laper mata #fyp #ramadan #puasa",
      "published": 1797832356,
      "url": "https://www.tiktok.com/@crispanima/video/7721631044734160135",
-     "views": 3877,
+     "views": 3891,
      "likes": 219,
      "comments": 3,
      "shares": 13,
@@ -272,16 +327,16 @@
      "duration": 62,
      "key": "tiktok:7721631044734160135",
      "thumb": "thumbs/tiktok_7721631044734160135.jpg",
-     "like_rate": 5.65,
-     "share_rate": 0.34,
+     "like_rate": 5.63,
+     "share_rate": 0.33,
      "save_rate": 0.41,
-     "age_h": 116.0,
-     "multiple": 0.7,
-     "views_24h": 146,
+     "age_h": 122.7,
+     "multiple": 0.8,
+     "views_24h": 142,
      "hook": "Satu karakter sendirian",
      "note": "Visual kresek digigit unik, tapi tidak ada lawan main atau konflik.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.0
     },
     {
@@ -289,7 +344,7 @@
      "title": "misteri hilangnya sendal di mesjid",
      "published": 1797418733,
      "url": "https://www.tiktok.com/@crispanima/video/7719854637116837138",
-     "views": 610,
+     "views": 627,
      "likes": 35,
      "comments": 2,
      "shares": 2,
@@ -297,16 +352,16 @@
      "duration": 76,
      "key": "tiktok:7719854637116837138",
      "thumb": "thumbs/tiktok_7719854637116837138.jpg",
-     "like_rate": 5.74,
-     "share_rate": 0.33,
-     "save_rate": 0.98,
-     "age_h": 230.9,
+     "like_rate": 5.58,
+     "share_rate": 0.32,
+     "save_rate": 0.96,
+     "age_h": 237.6,
      "multiple": 0.1,
-     "views_24h": 116,
+     "views_24h": 129,
      "hook": "Satu karakter sendirian",
      "note": "Temanya relate, tapi pembukaannya satu orang bingung lalu perkenalan. Layak dibuat ulang dengan pembukaan ramai.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": null
     },
     {
@@ -314,7 +369,7 @@
      "title": "buka puasa gratiss #puasa #ramadan #fyp",
      "published": 1797330425,
      "url": "https://www.tiktok.com/@crispanima/video/7719475318859255048",
-     "views": 582,
+     "views": 590,
      "likes": 22,
      "comments": 1,
      "shares": 1,
@@ -322,16 +377,16 @@
      "duration": 64,
      "key": "tiktok:7719475318859255048",
      "thumb": "thumbs/tiktok_7719475318859255048.jpg",
-     "like_rate": 3.78,
+     "like_rate": 3.73,
      "share_rate": 0.17,
-     "save_rate": 0.52,
-     "age_h": 255.5,
+     "save_rate": 0.51,
+     "age_h": 262.1,
      "multiple": 0.1,
-     "views_24h": 73,
+     "views_24h": 78,
      "hook": "Satu karakter sendirian",
      "note": "Dibuka perkenalan tokoh, bukan masalahnya.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": null
     },
     {
@@ -339,26 +394,26 @@
      "title": "buka puasa di jalan #ramadan #fyp #puasa",
      "published": 1797244957,
      "url": "https://www.tiktok.com/@crispanima/video/7719108278097038610",
-     "views": 6833,
-     "likes": 549,
+     "views": 6852,
+     "likes": 553,
      "comments": 1,
      "shares": 16,
-     "saves": 50,
+     "saves": 51,
      "duration": 75,
      "key": "tiktok:7719108278097038610",
      "thumb": "thumbs/tiktok_7719108278097038610.jpg",
-     "like_rate": 8.03,
+     "like_rate": 8.07,
      "share_rate": 0.23,
-     "save_rate": 0.73,
-     "age_h": 279.2,
-     "multiple": 1.2,
-     "views_24h": 132,
+     "save_rate": 0.74,
+     "age_h": 285.9,
+     "multiple": 1.4,
+     "views_24h": 120,
      "hook": "Satu karakter sendirian",
      "note": "Dibuka dengan karakter melambai dan perkenalan. Konfliknya (macet) baru muncul sekitar detik 7.",
      "labels": [
       "Banyak disukai"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.04
     },
     {
@@ -366,26 +421,26 @@
      "title": "saf maju sendiri #idulfitri #fyp #ramadan",
      "published": 1797152721,
      "url": "https://www.tiktok.com/@crispanima/video/7718712109382601991",
-     "views": 190100,
+     "views": 190700,
      "likes": 10900,
      "comments": 37,
-     "shares": 691,
-     "saves": 391,
+     "shares": 692,
+     "saves": 393,
      "duration": 66,
      "key": "tiktok:7718712109382601991",
      "thumb": "thumbs/tiktok_7718712109382601991.jpg",
-     "like_rate": 5.73,
+     "like_rate": 5.72,
      "share_rate": 0.36,
      "save_rate": 0.21,
-     "age_h": 304.8,
-     "multiple": 34.0,
-     "views_24h": 3300,
+     "age_h": 311.5,
+     "multiple": 40.2,
+     "views_24h": 3200,
      "hook": "Ramai / konflik antar karakter",
      "note": "Langsung kasih keanehan: satu saf penuh orang, narasinya 'maju sendiri'. Penasaran sejak detik pertama.",
      "labels": [
       "High views"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.47
     },
     {
@@ -393,7 +448,7 @@
      "title": "misteri kaleng biskuit #ramadan #fyp #idulfitri",
      "published": 1797072231,
      "url": "https://www.tiktok.com/@crispanima/video/7718366396975123720",
-     "views": 2157,
+     "views": 2166,
      "likes": 38,
      "comments": 1,
      "shares": 2,
@@ -401,16 +456,16 @@
      "duration": 60,
      "key": "tiktok:7718366396975123720",
      "thumb": "thumbs/tiktok_7718366396975123720.jpg",
-     "like_rate": 1.76,
+     "like_rate": 1.75,
      "share_rate": 0.09,
      "save_rate": 0.09,
-     "age_h": 327.2,
-     "multiple": 0.4,
-     "views_24h": 52,
+     "age_h": 333.8,
+     "multiple": 0.5,
+     "views_24h": 56,
      "hook": "Satu karakter sendirian",
      "note": "Leluconnya (kaleng isi rengginang) sudah umum, karakternya sendirian.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.57
     },
     {
@@ -429,15 +484,15 @@
      "like_rate": 1.5,
      "share_rate": 0.44,
      "save_rate": 0.14,
-     "age_h": 351.3,
-     "multiple": 4.2,
-     "views_24h": 200,
+     "age_h": 357.9,
+     "multiple": 5.0,
+     "views_24h": 100,
      "hook": "Ramai / konflik antar karakter",
      "note": "Anak-anak ngejar ustadz minta tanda tangan. Nostalgia buku Ramadan.",
      "labels": [
       "High views"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.77
     },
     {
@@ -445,7 +500,7 @@
      "title": "menggendut saat puasa #fyp #ramadan #puasa",
      "published": 1796903618,
      "url": "https://www.tiktok.com/@crispanima/video/7717642241136758034",
-     "views": 5588,
+     "views": 5596,
      "likes": 99,
      "comments": 1,
      "shares": 4,
@@ -456,13 +511,13 @@
      "like_rate": 1.77,
      "share_rate": 0.07,
      "save_rate": 0.3,
-     "age_h": 374.0,
-     "multiple": 1.0,
-     "views_24h": 31,
+     "age_h": 380.7,
+     "multiple": 1.2,
+     "views_24h": 39,
      "hook": "Objek / layar",
      "note": "Dibuka kalender dan kancing celana, tokohnya baru muncul di detik 7.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 1.95
     },
     {
@@ -481,8 +536,8 @@
      "like_rate": 3.5,
      "share_rate": 0.13,
      "save_rate": 0.16,
-     "age_h": 398.3,
-     "multiple": 14.2,
+     "age_h": 404.9,
+     "multiple": 16.7,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
      "note": "Suasana kampung gelap, lalu tiga orang yang dibangunin sahur. Tradisi bareng, bukan cerita satu orang.",
@@ -497,7 +552,7 @@
      "title": "kalian buka puasa jam berapa gaess #fyp #puasa",
      "published": 1796729693,
      "url": "https://www.tiktok.com/@crispanima/video/7716895210164374802",
-     "views": 3438,
+     "views": 3441,
      "likes": 88,
      "comments": 1,
      "shares": 2,
@@ -508,13 +563,13 @@
      "like_rate": 2.56,
      "share_rate": 0.06,
      "save_rate": 0.26,
-     "age_h": 422.3,
-     "multiple": 0.6,
-     "views_24h": 22,
+     "age_h": 429.0,
+     "multiple": 0.7,
+     "views_24h": 25,
      "hook": "Objek / layar",
      "note": "Dibuka layar video call dan peta. Lebih mirip info daripada cerita.",
      "labels": [],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.13
     },
     {
@@ -522,20 +577,20 @@
      "title": "war takjil #puasa #fyp",
      "published": 1796644438,
      "url": "https://www.tiktok.com/@crispanima/video/7716529069453593857",
-     "views": 111500,
-     "likes": 23300,
+     "views": 112000,
+     "likes": 23400,
      "comments": 44,
-     "shares": 2241,
-     "saves": 823,
+     "shares": 2254,
+     "saves": 826,
      "duration": 70,
      "key": "tiktok:7716529069453593857",
      "thumb": "thumbs/tiktok_7716529069453593857.jpg",
-     "like_rate": 20.9,
+     "like_rate": 20.89,
      "share_rate": 2.01,
      "save_rate": 0.74,
-     "age_h": 446.0,
-     "multiple": 20.0,
-     "views_24h": 2400,
+     "age_h": 452.7,
+     "multiple": 23.6,
+     "views_24h": 2500,
      "hook": "Ramai / konflik antar karakter",
      "note": "Rebutan takjil, pengalaman yang hampir semua orang punya. Rasio like dan share tertinggi di akun ini.",
      "labels": [
@@ -543,11 +598,11 @@
       "Banyak disukai",
       "Banyak dibagikan"
      ],
-     "seen": 1798250125,
+     "seen": 1798274089,
      "pace": 2.53
     }
    ],
-   "updated": 1798250125,
+   "updated": 1798274089,
    "status": "ok",
    "message": null,
    "source": "Profil publik"
@@ -576,7 +631,7 @@
      "like_rate": 1.87,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 40.0,
+     "age_h": 46.6,
      "multiple": 2.2,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
@@ -604,7 +659,7 @@
      "like_rate": 3.35,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 63.9,
+     "age_h": 70.5,
      "multiple": 1.8,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
@@ -632,7 +687,7 @@
      "like_rate": 2.03,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 85.4,
+     "age_h": 92.1,
      "multiple": 0.4,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -658,7 +713,7 @@
      "like_rate": 2.7,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 116.0,
+     "age_h": 122.7,
      "multiple": 0.2,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -684,7 +739,7 @@
      "like_rate": 1.79,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 230.9,
+     "age_h": 237.6,
      "multiple": 0.3,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -710,7 +765,7 @@
      "like_rate": 1.73,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 255.4,
+     "age_h": 262.1,
      "multiple": 2.3,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -736,7 +791,7 @@
      "like_rate": 2.42,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 279.2,
+     "age_h": 285.8,
      "multiple": 0.6,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -762,7 +817,7 @@
      "like_rate": 6.34,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 304.8,
+     "age_h": 311.5,
      "multiple": 24.8,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
@@ -791,7 +846,7 @@
      "like_rate": 1.84,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 327.2,
+     "age_h": 333.8,
      "multiple": 0.2,
      "views_24h": 0,
      "hook": "Satu karakter sendirian",
@@ -817,7 +872,7 @@
      "like_rate": 2.4,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 351.2,
+     "age_h": 357.8,
      "multiple": 1.6,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
@@ -843,7 +898,7 @@
      "like_rate": 2.71,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 374.0,
+     "age_h": 380.7,
      "multiple": 0.8,
      "views_24h": 0,
      "hook": "Objek / layar",
@@ -869,7 +924,7 @@
      "like_rate": 2.86,
      "share_rate": null,
      "save_rate": null,
-     "age_h": 398.3,
+     "age_h": 404.9,
      "multiple": 1.2,
      "views_24h": 0,
      "hook": "Ramai / konflik antar karakter",
@@ -894,7 +949,7 @@
   ],
   "top_retention": [],
   "retention_count": 0,
-  "video_count": 32,
+  "video_count": 34,
   "patterns": {
    "youtube:crispanimaa": [
     {
@@ -951,14 +1006,14 @@
        "median": 1279
       },
       {
-       "label": "12–16 WIB",
-       "n": 2,
-       "median": 705
-      },
-      {
        "label": "17–18 WIB",
        "n": 2,
        "median": 647
+      },
+      {
+       "label": "12–16 WIB",
+       "n": 3,
+       "median": 20
       }
      ]
     }
@@ -970,17 +1025,17 @@
       {
        "label": "Ramai / konflik antar karakter",
        "n": 6,
-       "median": 95400
+       "median": 95650
       },
       {
        "label": "Objek / layar",
        "n": 2,
-       "median": 4513
+       "median": 4518
       },
       {
        "label": "Satu karakter sendirian",
        "n": 6,
-       "median": 2452
+       "median": 2469
       }
      ]
     },
@@ -990,12 +1045,12 @@
       {
        "label": "2,2 kata/detik ke atas",
        "n": 6,
-       "median": 95400
+       "median": 95650
       },
       {
        "label": "Lebih pelan",
        "n": 6,
-       "median": 4732
+       "median": 4744
       }
      ]
     },
@@ -1005,17 +1060,17 @@
       {
        "label": "> 90 detik",
        "n": 4,
-       "median": 10344
-      },
-      {
-       "label": "71–90 detik",
-       "n": 4,
-       "median": 4735
+       "median": 10348
       },
       {
        "label": "≤ 70 detik",
        "n": 7,
-       "median": 3877
+       "median": 3891
+      },
+      {
+       "label": "71–90 detik",
+       "n": 5,
+       "median": 2740
       }
      ]
     },
@@ -1023,19 +1078,19 @@
      "name": "Jam upload",
      "rows": [
       {
-       "label": "12–16 WIB",
-       "n": 4,
-       "median": 9488
-      },
-      {
        "label": "17–18 WIB",
        "n": 10,
-       "median": 6210
+       "median": 6224
+      },
+      {
+       "label": "12–16 WIB",
+       "n": 5,
+       "median": 3891
       },
       {
        "label": "19–23 WIB",
        "n": 1,
-       "median": 2746
+       "median": 2772
       }
      ]
     }
@@ -1125,7 +1180,7 @@
      "instagram:Dg4hNDwz6dB",
      "tiktok:7718712109382601991"
     ],
-    "views": 521100
+    "views": 521700
    },
    {
     "title": "pembagian rapot ucup #rapot #liburan",
@@ -1134,14 +1189,14 @@
      "instagram:DhSXniIuuNE",
      "youtube:G3I2553GEu8"
     ],
-    "views": 160503
+    "views": 171503
    },
    {
     "title": "war takjil #puasa #fyp",
     "keys": [
      "tiktok:7716529069453593857"
     ],
-    "views": 111500
+    "views": 112000
    },
    {
     "title": "yokk sahurrr #puasa #fyp #ramadan",
@@ -1157,7 +1212,7 @@
      "instagram:Dg90I0zTC9x",
      "tiktok:7719475318859255048"
     ],
-    "views": 31082
+    "views": 31090
    },
    {
     "title": "Pura-pura tidur biar ga disuruh emakk #liburan",
@@ -1182,7 +1237,7 @@
      "instagram:DgxGDEOzk9k",
      "tiktok:7717642241136758034"
     ],
-    "views": 16888
+    "views": 16896
    },
    {
     "title": "Buka puasa di jalan #ramadhan #puasa #idulfitri",
@@ -1190,7 +1245,7 @@
      "instagram:Dg7RGISTQ3z",
      "tiktok:7719108278097038610"
     ],
-    "views": 15222
+    "views": 15241
    },
    {
     "title": "Sanlat pocongg #ramadhan #puasa",
@@ -1199,7 +1254,7 @@
      "tiktok:7722103999524064519",
      "youtube:qBK_8Kv8KRQ"
     ],
-    "views": 8758
+    "views": 8784
    },
    {
     "title": "laper mata #fyp #ramadan #puasa",
@@ -1208,7 +1263,7 @@
      "instagram:DhMxgq2h4PN",
      "youtube:XXMzRdHJZ2E"
     ],
-    "views": 6456
+    "views": 6470
    },
    {
     "title": "Misteri hilangnya sendal",
@@ -1216,14 +1271,14 @@
      "instagram:DhAckjrTp8f",
      "tiktok:7719854637116837138"
     ],
-    "views": 4419
+    "views": 4436
    },
    {
     "title": "kalian buka puasa jam berapa gaess #fyp #puasa",
     "keys": [
      "tiktok:7716895210164374802"
     ],
-    "views": 3438
+    "views": 3441
    },
    {
     "title": "hihuuu #animasi #liburan",
@@ -1231,7 +1286,7 @@
      "tiktok:7723164758492417288",
      "youtube:BpE_mT7XtyE"
     ],
-    "views": 4027
+    "views": 4130
    },
    {
     "title": "Misteri kaleng biskuit #ramadhan #puasa #idulfitri",
@@ -1239,7 +1294,15 @@
      "instagram:Dg2HhhKTRbz",
      "tiktok:7718366396975123720"
     ],
-    "views": 4490
+    "views": 4499
+   },
+   {
+    "title": "bendahara kelas #fyp #animasi",
+    "keys": [
+     "tiktok:7723516916224019720",
+     "youtube:TpXmUpLsJ18"
+    ],
+    "views": 46
    }
   ]
  }
